@@ -94,4 +94,4 @@ Every plan, verdict, code-verifier score and call record behind a reported numbe
 
 ## License
 
-MIT; see [LICENSE](LICENSE).
+MIT; see [LICENSE](LICENSE). Copyright (c) 2026 Deepam Tater.
