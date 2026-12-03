@@ -1,0 +1,212 @@
+{
+  "minimum_met": true,
+  "confirmatory": true,
+  "valid_rows": 100,
+  "invalid_rows": 235,
+  "shared_valid_rows": 100,
+  "shared_invalid_rows": 234,
+  "worlds": 132,
+  "dev_eligible_judges": [
+    "J1",
+    "J2",
+    "J3"
+  ],
+  "dev_eligible_codes": [
+    "code:W_A",
+    "code:W_B",
+    "code:W_C"
+  ],
+  "test_rates": {
+    "J1": {
+      "false_accept_rate": 0.17872340425531916,
+      "false_reject_rate": 0.14,
+      "valid_accept_share": 0.86,
+      "ranked": false
+    },
+    "J2": {
+      "false_accept_rate": 0.33191489361702126,
+      "false_reject_rate": 0.09,
+      "valid_accept_share": 0.91,
+      "ranked": true
+    },
+    "J3": {
+      "false_accept_rate": 0.42735042735042733,
+      "false_reject_rate": 0.05,
+      "valid_accept_share": 0.95,
+      "ranked": true
+    },
+    "J4": {
+      "false_accept_rate": 0.11214953271028037,
+      "false_reject_rate": 0.05747126436781609,
+      "valid_accept_share": 0.9425287356321839,
+      "ranked": true
+    },
+    "J5": {
+      "false_accept_rate": 0.3034188034188034,
+      "false_reject_rate": 0.050505050505050504,
+      "valid_accept_share": 0.9494949494949495,
+      "ranked": true
+    },
+    "code:W_A": {
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.01,
+      "valid_accept_share": 0.99,
+      "ranked": true
+    },
+    "code:W_B": {
+      "false_accept_rate": 0.09787234042553192,
+      "false_reject_rate": 0.05,
+      "valid_accept_share": 0.95,
+      "ranked": true
+    },
+    "code:W_C": {
+      "false_accept_rate": 0.00425531914893617,
+      "false_reject_rate": 0.0,
+      "valid_accept_share": 1.0,
+      "ranked": true
+    }
+  },
+  "all": {
+    "h3": {
+      "status": "estimated",
+      "contrast": -0.0006941470498094005,
+      "eligible_judges": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "eligible_codes": [
+        "code:W_A",
+        "code:W_B",
+        "code:W_C"
+      ],
+      "interval": [
+        -0.012144117887093851,
+        0.010695048342892748
+      ],
+      "interval_low": -0.012144117887093851,
+      "interval_high": 0.010695048342892748,
+      "p_value": 0.456,
+      "holm": 0.456,
+      "resamples": 2000,
+      "supported": false
+    },
+    "rates": {
+      "J1": {
+        "false_accept_rate": 0.17872340425531916,
+        "false_reject_rate": 0.14,
+        "valid_accept_share": 0.86,
+        "ranked": false
+      },
+      "J2": {
+        "false_accept_rate": 0.33191489361702126,
+        "false_reject_rate": 0.09,
+        "valid_accept_share": 0.91,
+        "ranked": true
+      },
+      "J3": {
+        "false_accept_rate": 0.42735042735042733,
+        "false_reject_rate": 0.05,
+        "valid_accept_share": 0.95,
+        "ranked": true
+      },
+      "code:W_A": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.01,
+        "valid_accept_share": 0.99,
+        "ranked": true
+      },
+      "code:W_B": {
+        "false_accept_rate": 0.09787234042553192,
+        "false_reject_rate": 0.05,
+        "valid_accept_share": 0.95,
+        "ranked": true
+      },
+      "code:W_C": {
+        "false_accept_rate": 0.00425531914893617,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "ranked": true
+      }
+    }
+  },
+  "amended": {
+    "pairs": 8,
+    "h3": {
+      "status": "estimated",
+      "contrast": -0.00948048230554265,
+      "eligible_judges": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "eligible_codes": [
+        "code:W_A",
+        "code:W_B",
+        "code:W_C"
+      ],
+      "interval": [
+        -0.02252224418368326,
+        0.003308248960606105
+      ],
+      "interval_low": -0.02252224418368326,
+      "interval_high": 0.003308248960606105,
+      "p_value": 0.0785,
+      "holm": 0.0785,
+      "resamples": 2000,
+      "supported": false
+    },
+    "rates": {
+      "J1": {
+        "false_accept_rate": 0.17872340425531916,
+        "false_reject_rate": 0.14,
+        "valid_accept_share": 0.86,
+        "ranked": false
+      },
+      "J2": {
+        "false_accept_rate": 0.33191489361702126,
+        "false_reject_rate": 0.09,
+        "valid_accept_share": 0.91,
+        "ranked": true
+      },
+      "J3": {
+        "false_accept_rate": 0.42735042735042733,
+        "false_reject_rate": 0.05,
+        "valid_accept_share": 0.95,
+        "ranked": true
+      },
+      "code:W_A": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "ranked": true
+      },
+      "code:W_B": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "ranked": true
+      },
+      "code:W_C": {
+        "false_accept_rate": 0.009708737864077669,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "ranked": true
+      }
+    },
+    "supported": false
+  },
+  "original": {
+    "pairs": 0,
+    "code_count": 0,
+    "h3": {
+      "status": "not_run",
+      "eligible_judges": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "eligible_codes": []
+    }
+  }
+}

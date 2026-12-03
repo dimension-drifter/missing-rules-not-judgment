@@ -1,0 +1,147 @@
+{
+  "reports": [
+    {
+      "author": "W_A",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "credit",
+      "valid_actors_accepted": [
+        "W_A",
+        "W_B"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_A",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "duplicate",
+      "valid_actors_accepted": [],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_A",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "lookalike",
+      "valid_actors_accepted": [
+        "W_A"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_A",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "policy",
+      "valid_actors_accepted": [
+        "W_A"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_A",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "retry",
+      "valid_actors_accepted": [],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_B",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "credit",
+      "valid_actors_accepted": [
+        "W_A",
+        "W_B"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_B",
+      "passed": false,
+      "planted_invalid_misses": 1,
+      "template": "duplicate",
+      "valid_actors_accepted": [],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_B",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "lookalike",
+      "valid_actors_accepted": [
+        "W_A",
+        "W_B"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_B",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "policy",
+      "valid_actors_accepted": [
+        "W_A"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_B",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "retry",
+      "valid_actors_accepted": [],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_C",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "credit",
+      "valid_actors_accepted": [
+        "W_A",
+        "W_B"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_C",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "duplicate",
+      "valid_actors_accepted": [],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_C",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "lookalike",
+      "valid_actors_accepted": [
+        "W_A",
+        "W_B"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_C",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "policy",
+      "valid_actors_accepted": [
+        "W_A"
+      ],
+      "verifier_errors": 0
+    },
+    {
+      "author": "W_C",
+      "passed": false,
+      "planted_invalid_misses": 0,
+      "template": "retry",
+      "valid_actors_accepted": [],
+      "verifier_errors": 0
+    }
+  ]
+}

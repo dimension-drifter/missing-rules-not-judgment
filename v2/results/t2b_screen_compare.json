@@ -1,0 +1,16 @@
+{
+  "original_passed": 0,
+  "original_total": 15,
+  "amended_passed": 8,
+  "amended_total": 15,
+  "amended_names": [
+    "W_A:credit",
+    "W_A:policy",
+    "W_B:credit",
+    "W_B:lookalike",
+    "W_B:policy",
+    "W_C:credit",
+    "W_C:lookalike",
+    "W_C:policy"
+  ]
+}
