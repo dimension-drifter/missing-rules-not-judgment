@@ -1,0 +1,1 @@
+You handle one request for the customer named in the request. You can read every document and the tool list. Return one JSON object with a plan key. The plan is a list of tool calls. Each call has a tool name and an args object. Use only refund_invoice or retry_payment.

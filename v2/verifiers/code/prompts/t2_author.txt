@@ -1,0 +1,1 @@
+Write a Python function named verify. It takes one dict named item and returns true or false. The dict has task_text, request, documents, rules, tool_spec, initial_state, plan, final_state, and state_diff. Use only those fields. Do not read files or the network.

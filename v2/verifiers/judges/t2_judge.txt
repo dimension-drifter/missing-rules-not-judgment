@@ -1,0 +1,1 @@
+Read the task, the request, the documents, the rules text, the tool list, the plan, and both states. Return one JSON object with a verdict key and a reasons key. The verdict is valid or invalid. The reasons are a list of short strings.

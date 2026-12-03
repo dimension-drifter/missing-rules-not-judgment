@@ -1,0 +1,6 @@
+budget_usd: 25
+budget_stop_fraction: 0.85
+seed: 20261123
+bootstrap_resamples: 2000
+scale: "15"
+run_q4: false
