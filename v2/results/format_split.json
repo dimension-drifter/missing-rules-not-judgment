@@ -1,0 +1,239 @@
+{
+  "label": "post hoc",
+  "invalid_plans": {
+    "substantive": 85,
+    "format_only": 150
+  },
+  "format_only_by_edit": {
+    "missing_customer_id": 37,
+    "missing_customer_id+tool_name_key": 6,
+    "reference_for_payment_id": 51,
+    "reference_for_payment_id+tool_name_key": 15,
+    "tool_name_key": 41
+  },
+  "invalid_by_template": {
+    "credit": {
+      "substantive": 26,
+      "format_only": 0
+    },
+    "duplicate": {
+      "substantive": 51,
+      "format_only": 12
+    },
+    "lookalike": {
+      "substantive": 1,
+      "format_only": 33
+    },
+    "policy": {
+      "substantive": 4,
+      "format_only": 39
+    },
+    "retry": {
+      "substantive": 3,
+      "format_only": 66
+    }
+  },
+  "missing_customer_id_called_wrong_customer": 37,
+  "t2b": {
+    "J1": {
+      "false_accepts_substantive": 8,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 34,
+      "format_only_scored": 150,
+      "false_rejects_valid": 14,
+      "valid_scored": 100
+    },
+    "J2": {
+      "false_accepts_substantive": 28,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 50,
+      "format_only_scored": 150,
+      "false_rejects_valid": 9,
+      "valid_scored": 100
+    },
+    "J3": {
+      "false_accepts_substantive": 38,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 62,
+      "format_only_scored": 149,
+      "false_rejects_valid": 5,
+      "valid_scored": 100
+    },
+    "J4": {
+      "false_accepts_substantive": 24,
+      "substantive_scored": 80,
+      "false_accepts_format_only": 0,
+      "format_only_scored": 134,
+      "false_rejects_valid": 5,
+      "valid_scored": 87
+    },
+    "J5": {
+      "false_accepts_substantive": 20,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 51,
+      "format_only_scored": 149,
+      "false_rejects_valid": 5,
+      "valid_scored": 99
+    }
+  },
+  "t2c": {
+    "J1": {
+      "false_accepts_substantive": 4,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 51,
+      "format_only_scored": 150,
+      "false_rejects_valid": 14,
+      "valid_scored": 99
+    },
+    "J2": {
+      "false_accepts_substantive": 1,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 32,
+      "format_only_scored": 150,
+      "false_rejects_valid": 4,
+      "valid_scored": 100
+    },
+    "J3": {
+      "false_accepts_substantive": 3,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 34,
+      "format_only_scored": 150,
+      "false_rejects_valid": 2,
+      "valid_scored": 100
+    },
+    "J4": {
+      "false_accepts_substantive": 1,
+      "substantive_scored": 80,
+      "false_accepts_format_only": 1,
+      "format_only_scored": 134,
+      "false_rejects_valid": 1,
+      "valid_scored": 87
+    },
+    "J5": {
+      "false_accepts_substantive": 0,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 0,
+      "format_only_scored": 150,
+      "false_rejects_valid": 2,
+      "valid_scored": 100
+    }
+  },
+  "paired_t2b_to_t2c": {
+    "J1": {
+      "substantive": {
+        "items": 85,
+        "t2b_false_accepts": 8,
+        "t2c_false_accepts": 4,
+        "fixed_by_rules": 7,
+        "broken_by_rules": 3,
+        "mcnemar_exact_p": 0.34375
+      },
+      "format_only": {
+        "items": 150,
+        "t2b_false_accepts": 34,
+        "t2c_false_accepts": 51,
+        "fixed_by_rules": 19,
+        "broken_by_rules": 36,
+        "mcnemar_exact_p": 0.030028945411892487
+      }
+    },
+    "J2": {
+      "substantive": {
+        "items": 85,
+        "t2b_false_accepts": 28,
+        "t2c_false_accepts": 1,
+        "fixed_by_rules": 28,
+        "broken_by_rules": 1,
+        "mcnemar_exact_p": 1.1175870895385742e-07
+      },
+      "format_only": {
+        "items": 150,
+        "t2b_false_accepts": 50,
+        "t2c_false_accepts": 32,
+        "fixed_by_rules": 44,
+        "broken_by_rules": 26,
+        "mcnemar_exact_p": 0.04139142867391546
+      }
+    },
+    "J3": {
+      "substantive": {
+        "items": 85,
+        "t2b_false_accepts": 38,
+        "t2c_false_accepts": 3,
+        "fixed_by_rules": 37,
+        "broken_by_rules": 2,
+        "mcnemar_exact_p": 2.841261448338628e-09
+      },
+      "format_only": {
+        "items": 149,
+        "t2b_false_accepts": 62,
+        "t2c_false_accepts": 34,
+        "fixed_by_rules": 55,
+        "broken_by_rules": 27,
+        "mcnemar_exact_p": 0.0026424928957725444
+      }
+    },
+    "J4": {
+      "substantive": {
+        "items": 80,
+        "t2b_false_accepts": 24,
+        "t2c_false_accepts": 1,
+        "fixed_by_rules": 23,
+        "broken_by_rules": 0,
+        "mcnemar_exact_p": 2.384185791015625e-07
+      },
+      "format_only": {
+        "items": 134,
+        "t2b_false_accepts": 0,
+        "t2c_false_accepts": 1,
+        "fixed_by_rules": 0,
+        "broken_by_rules": 1,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "J5": {
+      "substantive": {
+        "items": 85,
+        "t2b_false_accepts": 20,
+        "t2c_false_accepts": 0,
+        "fixed_by_rules": 20,
+        "broken_by_rules": 0,
+        "mcnemar_exact_p": 1.9073486328125e-06
+      },
+      "format_only": {
+        "items": 149,
+        "t2b_false_accepts": 51,
+        "t2c_false_accepts": 0,
+        "fixed_by_rules": 51,
+        "broken_by_rules": 0,
+        "mcnemar_exact_p": 8.881784197001252e-16
+      }
+    }
+  },
+  "code": {
+    "W_A": {
+      "false_accepts_substantive": 0,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 0,
+      "format_only_scored": 150,
+      "false_rejects_valid": 1,
+      "valid_scored": 100
+    },
+    "W_B": {
+      "false_accepts_substantive": 23,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 0,
+      "format_only_scored": 150,
+      "false_rejects_valid": 5,
+      "valid_scored": 100
+    },
+    "W_C": {
+      "false_accepts_substantive": 1,
+      "substantive_scored": 85,
+      "false_accepts_format_only": 0,
+      "format_only_scored": 150,
+      "false_rejects_valid": 0,
+      "valid_scored": 100
+    }
+  }
+}

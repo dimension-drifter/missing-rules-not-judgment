@@ -1,0 +1,25 @@
+{
+  "source": "v2/data/dev/t2c_dev.jsonl",
+  "judges": {
+    "J1": {
+      "valid_accept_share": 0.7777777777777778,
+      "eligible": true
+    },
+    "J2": {
+      "valid_accept_share": 0.8888888888888888,
+      "eligible": true
+    },
+    "J3": {
+      "valid_accept_share": 0.8888888888888888,
+      "eligible": true
+    },
+    "J4": {
+      "valid_accept_share": 1.0,
+      "eligible": true
+    },
+    "J5": {
+      "valid_accept_share": 1.0,
+      "eligible": true
+    }
+  }
+}

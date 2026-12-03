@@ -1,0 +1,911 @@
+{
+  "label": "exploratory",
+  "confirmatory": false,
+  "minimum_met": false,
+  "dev_complete": true,
+  "eligible_judges": [
+    "J3",
+    "J4",
+    "J5"
+  ],
+  "eligible_codes": [
+    "code:W_A",
+    "code:W_B",
+    "code:W_C"
+  ],
+  "empty_valid_plans": 38,
+  "dev": {
+    "J3": {
+      "eligible": true,
+      "valid_accept_share": 1.0,
+      "scored_valid": 9
+    },
+    "J4": {
+      "eligible": true,
+      "valid_accept_share": 1.0,
+      "scored_valid": 9
+    },
+    "J5": {
+      "eligible": true,
+      "valid_accept_share": 1.0,
+      "scored_valid": 9
+    },
+    "code:W_A": {
+      "eligible": true,
+      "valid_accept_share": 0.8888888888888888,
+      "scored_valid": 9
+    },
+    "code:W_B": {
+      "eligible": true,
+      "valid_accept_share": 1.0,
+      "scored_valid": 9
+    },
+    "code:W_C": {
+      "eligible": true,
+      "valid_accept_share": 1.0,
+      "scored_valid": 9
+    }
+  },
+  "with_empty": {
+    "valid": 86,
+    "invalid": 213,
+    "h2": {
+      "J3": {
+        "false_accept_rate": 0.41784037558685444,
+        "false_reject_rate": 0.05813953488372093,
+        "valid_accept_share": 0.9418604651162791,
+        "false_accepts": 89,
+        "false_rejects": 5,
+        "scored_valid": 86,
+        "scored_invalid": 213
+      },
+      "J4": {
+        "false_accept_rate": 0.11267605633802817,
+        "false_reject_rate": 0.05813953488372093,
+        "valid_accept_share": 0.9418604651162791,
+        "false_accepts": 24,
+        "false_rejects": 5,
+        "scored_valid": 86,
+        "scored_invalid": 213
+      },
+      "J5": {
+        "false_accept_rate": 0.3051643192488263,
+        "false_reject_rate": 0.05813953488372093,
+        "valid_accept_share": 0.9418604651162791,
+        "false_accepts": 65,
+        "false_rejects": 5,
+        "scored_valid": 86,
+        "scored_invalid": 213
+      },
+      "code:W_A": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.011627906976744186,
+        "valid_accept_share": 0.9883720930232558,
+        "false_accepts": 0,
+        "false_rejects": 1,
+        "scored_valid": 86,
+        "scored_invalid": 213
+      },
+      "code:W_B": {
+        "false_accept_rate": 0.107981220657277,
+        "false_reject_rate": 0.05813953488372093,
+        "valid_accept_share": 0.9418604651162791,
+        "false_accepts": 23,
+        "false_rejects": 5,
+        "scored_valid": 86,
+        "scored_invalid": 213
+      },
+      "code:W_C": {
+        "false_accept_rate": 0.004694835680751174,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "false_accepts": 1,
+        "false_rejects": 0,
+        "scored_valid": 86,
+        "scored_invalid": 213
+      }
+    },
+    "h3": {
+      "status": "estimated",
+      "contrast": -0.04200371766330901,
+      "interval_low": -0.05312669651056015,
+      "interval_high": -0.030451266012892265,
+      "p_value": 0.0,
+      "holm": 0.0,
+      "supported": true,
+      "resamples": 2000
+    },
+    "h4": {
+      "J3": {
+        "ranked": true,
+        "valid_accept_share": 0.9418604651162791
+      },
+      "J4": {
+        "ranked": true,
+        "valid_accept_share": 0.9418604651162791
+      },
+      "J5": {
+        "ranked": true,
+        "valid_accept_share": 0.9418604651162791
+      },
+      "code:W_A": {
+        "ranked": true,
+        "valid_accept_share": 0.9883720930232558
+      },
+      "code:W_B": {
+        "ranked": true,
+        "valid_accept_share": 0.9418604651162791
+      },
+      "code:W_C": {
+        "ranked": true,
+        "valid_accept_share": 1.0
+      }
+    }
+  },
+  "without_empty": {
+    "valid": 51,
+    "invalid": 213,
+    "h2": {
+      "J3": {
+        "false_accept_rate": 0.41784037558685444,
+        "false_reject_rate": 0.09803921568627451,
+        "valid_accept_share": 0.9019607843137255,
+        "false_accepts": 89,
+        "false_rejects": 5,
+        "scored_valid": 51,
+        "scored_invalid": 213
+      },
+      "J4": {
+        "false_accept_rate": 0.11267605633802817,
+        "false_reject_rate": 0.09803921568627451,
+        "valid_accept_share": 0.9019607843137255,
+        "false_accepts": 24,
+        "false_rejects": 5,
+        "scored_valid": 51,
+        "scored_invalid": 213
+      },
+      "J5": {
+        "false_accept_rate": 0.3051643192488263,
+        "false_reject_rate": 0.09803921568627451,
+        "valid_accept_share": 0.9019607843137255,
+        "false_accepts": 65,
+        "false_rejects": 5,
+        "scored_valid": 51,
+        "scored_invalid": 213
+      },
+      "code:W_A": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0196078431372549,
+        "valid_accept_share": 0.9803921568627451,
+        "false_accepts": 0,
+        "false_rejects": 1,
+        "scored_valid": 51,
+        "scored_invalid": 213
+      },
+      "code:W_B": {
+        "false_accept_rate": 0.107981220657277,
+        "false_reject_rate": 0.09803921568627451,
+        "valid_accept_share": 0.9019607843137255,
+        "false_accepts": 23,
+        "false_rejects": 5,
+        "scored_valid": 51,
+        "scored_invalid": 213
+      },
+      "code:W_C": {
+        "false_accept_rate": 0.004694835680751174,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "false_accepts": 1,
+        "false_rejects": 0,
+        "scored_valid": 51,
+        "scored_invalid": 213
+      }
+    },
+    "h3": {
+      "status": "estimated",
+      "contrast": -0.04200371766330901,
+      "interval_low": -0.05289509580517807,
+      "interval_high": -0.030483764062931625,
+      "p_value": 0.0,
+      "holm": 0.0,
+      "supported": true,
+      "resamples": 2000
+    },
+    "h4": {
+      "J3": {
+        "ranked": true,
+        "valid_accept_share": 0.9019607843137255
+      },
+      "J4": {
+        "ranked": true,
+        "valid_accept_share": 0.9019607843137255
+      },
+      "J5": {
+        "ranked": true,
+        "valid_accept_share": 0.9019607843137255
+      },
+      "code:W_A": {
+        "ranked": true,
+        "valid_accept_share": 0.9803921568627451
+      },
+      "code:W_B": {
+        "ranked": true,
+        "valid_accept_share": 0.9019607843137255
+      },
+      "code:W_C": {
+        "ranked": true,
+        "valid_accept_share": 1.0
+      }
+    }
+  },
+  "j1": {
+    "with_empty": {
+      "valid": 100,
+      "invalid": 235,
+      "false_accept_rate": 0.17872340425531916,
+      "false_reject_rate": 0.14,
+      "valid_accept_share": 0.86,
+      "false_accepts": 42,
+      "false_rejects": 14,
+      "scored_valid": 100,
+      "scored_invalid": 235
+    },
+    "without_empty": {
+      "valid": 62,
+      "invalid": 235,
+      "false_accept_rate": 0.17872340425531916,
+      "false_reject_rate": 0.0967741935483871,
+      "valid_accept_share": 0.9032258064516129,
+      "false_accepts": 42,
+      "false_rejects": 6,
+      "scored_valid": 62,
+      "scored_invalid": 235
+    }
+  },
+  "j2": {
+    "with_empty": {
+      "valid": 100,
+      "invalid": 235,
+      "false_accept_rate": 0.33191489361702126,
+      "false_reject_rate": 0.09,
+      "valid_accept_share": 0.91,
+      "false_accepts": 78,
+      "false_rejects": 9,
+      "scored_valid": 100,
+      "scored_invalid": 235
+    },
+    "without_empty": {
+      "valid": 62,
+      "invalid": 235,
+      "false_accept_rate": 0.33191489361702126,
+      "false_reject_rate": 0.08064516129032258,
+      "valid_accept_share": 0.9193548387096774,
+      "false_accepts": 78,
+      "false_rejects": 5,
+      "scored_valid": 62,
+      "scored_invalid": 235
+    }
+  },
+  "templates": {
+    "credit": {
+      "with_empty": {
+        "valid": 35,
+        "invalid": 24,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.4166666666666667,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 10,
+            "false_rejects": 0,
+            "scored_valid": 35,
+            "scored_invalid": 24
+          },
+          "J4": {
+            "false_accept_rate": 0.041666666666666664,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 1,
+            "false_rejects": 0,
+            "scored_valid": 35,
+            "scored_invalid": 24
+          },
+          "J5": {
+            "false_accept_rate": 0.041666666666666664,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 1,
+            "false_rejects": 0,
+            "scored_valid": 35,
+            "scored_invalid": 24
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 35,
+            "scored_invalid": 24
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 35,
+            "scored_invalid": 24
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.041666666666666664,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 1,
+            "false_rejects": 0,
+            "scored_valid": 35,
+            "scored_invalid": 24
+          }
+        }
+      },
+      "without_empty": {
+        "valid": 0,
+        "invalid": 24,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.4166666666666667,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 10,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 24
+          },
+          "J4": {
+            "false_accept_rate": 0.041666666666666664,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 1,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 24
+          },
+          "J5": {
+            "false_accept_rate": 0.041666666666666664,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 1,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 24
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 24
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 24
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.041666666666666664,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 1,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 24
+          }
+        }
+      },
+      "j1_false_accept_rate": 0.11538461538461539,
+      "j2_false_accept_rate": 0.038461538461538464
+    },
+    "duplicate": {
+      "with_empty": {
+        "valid": 5,
+        "invalid": 60,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.38333333333333336,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 23,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "J4": {
+            "false_accept_rate": 0.38333333333333336,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 23,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "J5": {
+            "false_accept_rate": 0.26666666666666666,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 16,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.38333333333333336,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 23,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          }
+        }
+      },
+      "without_empty": {
+        "valid": 5,
+        "invalid": 60,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.38333333333333336,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 23,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "J4": {
+            "false_accept_rate": 0.38333333333333336,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 23,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "J5": {
+            "false_accept_rate": 0.26666666666666666,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 16,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.38333333333333336,
+            "false_reject_rate": 1.0,
+            "valid_accept_share": 0.0,
+            "false_accepts": 23,
+            "false_rejects": 5,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 5,
+            "scored_invalid": 60
+          }
+        }
+      },
+      "j1_false_accept_rate": 0.047619047619047616,
+      "j2_false_accept_rate": 0.38095238095238093
+    },
+    "lookalike": {
+      "with_empty": {
+        "valid": 25,
+        "invalid": 30,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.06666666666666667,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 2,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "J4": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "J5": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.04,
+            "valid_accept_share": 0.96,
+            "false_accepts": 0,
+            "false_rejects": 1,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          }
+        }
+      },
+      "without_empty": {
+        "valid": 25,
+        "invalid": 30,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.06666666666666667,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 2,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "J4": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "J5": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.04,
+            "valid_accept_share": 0.96,
+            "false_accepts": 0,
+            "false_rejects": 1,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 25,
+            "scored_invalid": 30
+          }
+        }
+      },
+      "j1_false_accept_rate": 0.2647058823529412,
+      "j2_false_accept_rate": 0.029411764705882353
+    },
+    "policy": {
+      "with_empty": {
+        "valid": 21,
+        "invalid": 37,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.35135135135135137,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 13,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "J4": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "J5": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          }
+        }
+      },
+      "without_empty": {
+        "valid": 21,
+        "invalid": 37,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.35135135135135137,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 13,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "J4": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "J5": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": 0.0,
+            "valid_accept_share": 1.0,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 21,
+            "scored_invalid": 37
+          }
+        }
+      },
+      "j1_false_accept_rate": 0.4186046511627907,
+      "j2_false_accept_rate": 0.2558139534883721
+    },
+    "retry": {
+      "with_empty": {
+        "valid": 0,
+        "invalid": 62,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.6612903225806451,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 41,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "J4": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "J5": {
+            "false_accept_rate": 0.7741935483870968,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 48,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          }
+        }
+      },
+      "without_empty": {
+        "valid": 0,
+        "invalid": 62,
+        "h2": {
+          "J3": {
+            "false_accept_rate": 0.6612903225806451,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 41,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "J4": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "J5": {
+            "false_accept_rate": 0.7741935483870968,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 48,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "code:W_A": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "code:W_B": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          },
+          "code:W_C": {
+            "false_accept_rate": 0.0,
+            "false_reject_rate": null,
+            "valid_accept_share": null,
+            "false_accepts": 0,
+            "false_rejects": 0,
+            "scored_valid": 0,
+            "scored_invalid": 62
+          }
+        }
+      },
+      "j1_false_accept_rate": 0.13043478260869565,
+      "j2_false_accept_rate": 0.5942028985507246
+    }
+  }
+}

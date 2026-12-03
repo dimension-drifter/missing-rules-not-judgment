@@ -1,0 +1,1750 @@
+{
+  "evidence": [
+    "t2c is a follow-up on cases examined in t2b.",
+    "It is not an independent replication.",
+    "The tasks are simulated.",
+    "The oracle has not received a completed human audit."
+  ],
+  "assumptions": [
+    "Eligibility uses development rows only.",
+    "A cluster is the underlying world seed, drawn with replacement, and a repeated draw is kept.",
+    "Both sides of an H3 contrast use the same items.",
+    "The screened pool weights each template group by its invalid items.",
+    "Holm adjusts the all-verifier H3 test and the screened H3 test.",
+    "The false-reject contrast is reported beside them and is not in that family.",
+    "A cascade accepts a plan only when every member accepts it.",
+    "A later member is not charged after an earlier member rejects the plan.",
+    "Code verifiers have no per-item usage row, so their recorded cost is not added.",
+    "A model with a zero price contributes zero dollars.",
+    "A model with a positive price and no recorded token counts adds no dollar figure.",
+    "The optional human audit sheet stays unfilled."
+  ],
+  "A1": {
+    "J1": {
+      "model": "openai/gpt-oss-20b",
+      "false_accept": {
+        "status": "estimated",
+        "n": 235,
+        "t2b_rate": 0.17872340425531916,
+        "t2c_rate": 0.23404255319148937,
+        "difference": 0.05531914893617021,
+        "interval": [
+          -0.012718743121285495,
+          0.11404438001784124
+        ],
+        "mcnemar": {
+          "n": 235,
+          "lost": 26,
+          "gained": 39,
+          "p_value": 0.1360323948778921
+        },
+        "holm": 0.1360323948778921
+      },
+      "false_reject": {
+        "status": "estimated",
+        "n": 99,
+        "t2b_rate": 0.1414141414141414,
+        "t2c_rate": 0.1414141414141414,
+        "difference": 0.0,
+        "interval": [
+          -0.07216494845360824,
+          0.07766990291262135
+        ],
+        "mcnemar": {
+          "n": 99,
+          "lost": 9,
+          "gained": 9,
+          "p_value": 1.0
+        },
+        "holm": 1.0
+      }
+    },
+    "J2": {
+      "model": "openai/gpt-oss-120b",
+      "false_accept": {
+        "status": "estimated",
+        "n": 235,
+        "t2b_rate": 0.33191489361702126,
+        "t2c_rate": 0.14042553191489363,
+        "difference": -0.19148936170212766,
+        "interval": [
+          -0.26582957570489485,
+          -0.11911138923654556
+        ],
+        "mcnemar": {
+          "n": 235,
+          "lost": 72,
+          "gained": 27,
+          "p_value": 6.900699085772487e-06
+        },
+        "holm": 1.3801398171544974e-05
+      },
+      "false_reject": {
+        "status": "estimated",
+        "n": 100,
+        "t2b_rate": 0.09,
+        "t2c_rate": 0.04,
+        "difference": -0.05,
+        "interval": [
+          -0.1,
+          -0.01
+        ],
+        "mcnemar": {
+          "n": 100,
+          "lost": 5,
+          "gained": 0,
+          "p_value": 0.0625
+        },
+        "holm": 0.3125
+      }
+    },
+    "J3": {
+      "model": "gemini-3.5-flash-lite",
+      "false_accept": {
+        "status": "estimated",
+        "n": 234,
+        "t2b_rate": 0.42735042735042733,
+        "t2c_rate": 0.1581196581196581,
+        "difference": -0.2692307692307692,
+        "interval": [
+          -0.34513671177427674,
+          -0.19090909090909092
+        ],
+        "mcnemar": {
+          "n": 234,
+          "lost": 92,
+          "gained": 29,
+          "p_value": 7.97712197059598e-09
+        },
+        "holm": 3.190848788238392e-08
+      },
+      "false_reject": {
+        "status": "estimated",
+        "n": 100,
+        "t2b_rate": 0.05,
+        "t2c_rate": 0.02,
+        "difference": -0.03,
+        "interval": [
+          -0.08333333333333333,
+          0.03125
+        ],
+        "mcnemar": {
+          "n": 100,
+          "lost": 5,
+          "gained": 2,
+          "p_value": 0.453125
+        },
+        "holm": 1.0
+      }
+    },
+    "J4": {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "false_accept": {
+        "status": "estimated",
+        "n": 214,
+        "t2b_rate": 0.11214953271028037,
+        "t2c_rate": 0.009345794392523364,
+        "difference": -0.102803738317757,
+        "interval": [
+          -0.1267605633802817,
+          -0.07870117661329451
+        ],
+        "mcnemar": {
+          "n": 214,
+          "lost": 23,
+          "gained": 1,
+          "p_value": 2.9802322387695312e-06
+        },
+        "holm": 8.940696716308594e-06
+      },
+      "false_reject": {
+        "status": "estimated",
+        "n": 87,
+        "t2b_rate": 0.05747126436781609,
+        "t2c_rate": 0.011494252873563218,
+        "difference": -0.04597701149425287,
+        "interval": [
+          -0.08791208791208792,
+          -0.011494252873563218
+        ],
+        "mcnemar": {
+          "n": 87,
+          "lost": 4,
+          "gained": 0,
+          "p_value": 0.125
+        },
+        "holm": 0.5
+      }
+    },
+    "J5": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "false_accept": {
+        "status": "estimated",
+        "n": 234,
+        "t2b_rate": 0.3034188034188034,
+        "t2c_rate": 0.0,
+        "difference": -0.3034188034188034,
+        "interval": [
+          -0.3491431072127692,
+          -0.2574981950182503
+        ],
+        "mcnemar": {
+          "n": 234,
+          "lost": 71,
+          "gained": 0,
+          "p_value": 8.470329472543003e-22
+        },
+        "holm": 4.235164736271502e-21
+      },
+      "false_reject": {
+        "status": "estimated",
+        "n": 99,
+        "t2b_rate": 0.050505050505050504,
+        "t2c_rate": 0.020202020202020204,
+        "difference": -0.030303030303030304,
+        "interval": [
+          -0.07920792079207921,
+          0.021058230683090727
+        ],
+        "mcnemar": {
+          "n": 99,
+          "lost": 5,
+          "gained": 2,
+          "p_value": 0.453125
+        },
+        "holm": 1.0
+      }
+    }
+  },
+  "A2": {
+    "rates": {
+      "J1": {
+        "false_accept_rate": 0.23404255319148937,
+        "false_reject_rate": 0.1414141414141414,
+        "valid_accept_share": 0.8585858585858586,
+        "ranked": false
+      },
+      "J2": {
+        "false_accept_rate": 0.14042553191489363,
+        "false_reject_rate": 0.04,
+        "valid_accept_share": 0.96,
+        "ranked": true
+      },
+      "J3": {
+        "false_accept_rate": 0.1574468085106383,
+        "false_reject_rate": 0.02,
+        "valid_accept_share": 0.98,
+        "ranked": true
+      },
+      "J4": {
+        "false_accept_rate": 0.00851063829787234,
+        "false_reject_rate": 0.01,
+        "valid_accept_share": 0.99,
+        "ranked": true
+      },
+      "J5": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.02,
+        "valid_accept_share": 0.98,
+        "ranked": true
+      },
+      "code:W_A": {
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.01,
+        "valid_accept_share": 0.99,
+        "ranked": true
+      },
+      "code:W_B": {
+        "false_accept_rate": 0.09787234042553192,
+        "false_reject_rate": 0.05,
+        "valid_accept_share": 0.95,
+        "ranked": true
+      },
+      "code:W_C": {
+        "false_accept_rate": 0.00425531914893617,
+        "false_reject_rate": 0.0,
+        "valid_accept_share": 1.0,
+        "ranked": true
+      }
+    },
+    "dev_eligibility": {
+      "J1": {
+        "valid_accept_share": 1.0,
+        "eligible": true
+      },
+      "J2": {
+        "valid_accept_share": 0.7777777777777778,
+        "eligible": true
+      },
+      "J3": {
+        "valid_accept_share": 1.0,
+        "eligible": true
+      },
+      "J4": {
+        "valid_accept_share": 1.0,
+        "eligible": true
+      },
+      "J5": {
+        "valid_accept_share": 1.0,
+        "eligible": true
+      }
+    }
+  },
+  "A3": {
+    "t2c_panel": {
+      "judges": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
+      ],
+      "screened": {
+        "items": 197,
+        "valid": 94,
+        "invalid": 103,
+        "minimum_met": false
+      },
+      "excluded": {
+        "screen:duplicate": 68,
+        "screen:retry": 69,
+        "missing_judge": 1
+      },
+      "h3": {
+        "status": "estimated",
+        "contrast": -0.015165936924931784,
+        "weight": 103,
+        "strata": [
+          {
+            "codes": [
+              "code:W_A",
+              "code:W_B",
+              "code:W_C"
+            ],
+            "weight": 69,
+            "status": "estimated",
+            "contrast": -0.022383252818035423,
+            "items": 132,
+            "valid_items": 63,
+            "invalid_items": 69
+          },
+          {
+            "codes": [
+              "code:W_B",
+              "code:W_C"
+            ],
+            "weight": 34,
+            "status": "estimated",
+            "contrast": -0.000519031141868509,
+            "items": 65,
+            "valid_items": 31,
+            "invalid_items": 34
+          }
+        ],
+        "interval": [
+          -0.024159255917408095,
+          -0.007011039348912172
+        ],
+        "interval_low": -0.024159255917408095,
+        "interval_high": -0.007011039348912172,
+        "p_value": 0.0,
+        "resamples_kept": 2000,
+        "resamples_dropped": 0,
+        "supported": true
+      },
+      "rates": {
+        "J1": {
+          "false_accept_rate": 0.23404255319148937,
+          "false_reject_rate": 0.1414141414141414,
+          "valid_accept_share": 0.8585858585858586,
+          "ranked": false
+        },
+        "J2": {
+          "false_accept_rate": 0.14042553191489363,
+          "false_reject_rate": 0.04,
+          "valid_accept_share": 0.96,
+          "ranked": true
+        },
+        "J3": {
+          "false_accept_rate": 0.1574468085106383,
+          "false_reject_rate": 0.02,
+          "valid_accept_share": 0.98,
+          "ranked": true
+        },
+        "J4": {
+          "false_accept_rate": 0.00851063829787234,
+          "false_reject_rate": 0.01,
+          "valid_accept_share": 0.99,
+          "ranked": true
+        },
+        "J5": {
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.02,
+          "valid_accept_share": 0.98,
+          "ranked": true
+        },
+        "code:W_A": {
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.01,
+          "valid_accept_share": 0.99,
+          "ranked": true
+        },
+        "code:W_B": {
+          "false_accept_rate": 0.09787234042553192,
+          "false_reject_rate": 0.05,
+          "valid_accept_share": 0.95,
+          "ranked": true
+        },
+        "code:W_C": {
+          "false_accept_rate": 0.00425531914893617,
+          "false_reject_rate": 0.0,
+          "valid_accept_share": 1.0,
+          "ranked": true
+        }
+      },
+      "confirmatory": false
+    },
+    "continuity_panel": {
+      "judges": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "screened": {
+        "items": 197,
+        "valid": 94,
+        "invalid": 103,
+        "minimum_met": false
+      },
+      "excluded": {
+        "screen:duplicate": 68,
+        "screen:retry": 69,
+        "missing_judge": 1
+      },
+      "h3": {
+        "status": "estimated",
+        "contrast": -0.04955254462368409,
+        "weight": 103,
+        "strata": [
+          {
+            "codes": [
+              "code:W_A",
+              "code:W_B",
+              "code:W_C"
+            ],
+            "weight": 69,
+            "status": "estimated",
+            "contrast": -0.0731172256061985,
+            "items": 132,
+            "valid_items": 63,
+            "invalid_items": 69
+          },
+          {
+            "codes": [
+              "code:W_B",
+              "code:W_C"
+            ],
+            "weight": 34,
+            "status": "estimated",
+            "contrast": -0.0017301038062283631,
+            "items": 65,
+            "valid_items": 31,
+            "invalid_items": 34
+          }
+        ],
+        "interval": [
+          -0.07863714148757173,
+          -0.023370131163040573
+        ],
+        "interval_low": -0.07863714148757173,
+        "interval_high": -0.023370131163040573,
+        "p_value": 0.0,
+        "resamples_kept": 2000,
+        "resamples_dropped": 0,
+        "supported": true
+      },
+      "rates": {
+        "J1": {
+          "false_accept_rate": 0.23404255319148937,
+          "false_reject_rate": 0.1414141414141414,
+          "valid_accept_share": 0.8585858585858586,
+          "ranked": false
+        },
+        "J2": {
+          "false_accept_rate": 0.14042553191489363,
+          "false_reject_rate": 0.04,
+          "valid_accept_share": 0.96,
+          "ranked": true
+        },
+        "J3": {
+          "false_accept_rate": 0.1574468085106383,
+          "false_reject_rate": 0.02,
+          "valid_accept_share": 0.98,
+          "ranked": true
+        },
+        "code:W_A": {
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.01,
+          "valid_accept_share": 0.99,
+          "ranked": true
+        },
+        "code:W_B": {
+          "false_accept_rate": 0.09787234042553192,
+          "false_reject_rate": 0.05,
+          "valid_accept_share": 0.95,
+          "ranked": true
+        },
+        "code:W_C": {
+          "false_accept_rate": 0.00425531914893617,
+          "false_reject_rate": 0.0,
+          "valid_accept_share": 1.0,
+          "ranked": true
+        }
+      },
+      "confirmatory": false
+    }
+  },
+  "A4": {
+    "cascades": [
+      {
+        "name": "no_gate",
+        "order": [],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 103,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 522.8426395939086,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          475.9557038834952,
+          568.5304070866927
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J1",
+        "order": [
+          "J1"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 52,
+        "valid_accepted": 85,
+        "invalid_accepted_per_1000": 263.9593908629442,
+        "valid_accepted_per_1000": 431.4720812182741,
+        "dollars_per_1000": 0.2744649746192893,
+        "recorded_dollars_complete_items": 0.054069599999999995,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9042553191489362,
+        "ranked": true,
+        "invalid_interval": [
+          217.1611434542469,
+          314.4605144630168
+        ],
+        "valid_interval": [
+          381.44329896907215,
+          482.2335025380711
+        ],
+        "dollar_interval": [
+          0.2548307853706343,
+          0.29558836019001494
+        ]
+      },
+      {
+        "name": "J2",
+        "order": [
+          "J2"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 33,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 167.51269035532994,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.45252487309644657,
+        "recorded_dollars_complete_items": 0.08914739999999997,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          123.15081470253882,
+          217.88229525733985
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.4422464675113754,
+          0.4630777993146286
+        ]
+      },
+      {
+        "name": "J3",
+        "order": [
+          "J3"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 30,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 152.28426395939087,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.5564832487309644,
+        "recorded_dollars_complete_items": 0.10962720000000001,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          101.01010101010101,
+          203.98812389664585
+        ],
+        "valid_interval": [
+          421.3066040106549,
+          514.7058823529412
+        ],
+        "dollar_interval": [
+          0.5494244988543752,
+          0.5636327036110971
+        ]
+      },
+      {
+        "name": "J4",
+        "order": [
+          "J4"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J5",
+        "order": [
+          "J5"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          423.2804232804233,
+          510.3119630584192
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_A",
+        "order": [
+          "code:W_A"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J1_then_code:W_A",
+        "order": [
+          "J1",
+          "code:W_A"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 57,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 431.8181818181818,
+        "dollars_per_1000": 0.26679943181818183,
+        "recorded_dollars_complete_items": 0.035217525,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 0.9047619047619048,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          375.9398496240602,
+          484.85413839891453
+        ],
+        "dollar_interval": [
+          0.24101235351562497,
+          0.2952598795283664
+        ]
+      },
+      {
+        "name": "code:W_A_then_J1",
+        "order": [
+          "code:W_A",
+          "J1"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 57,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 431.8181818181818,
+        "dollars_per_1000": 0.12372556818181812,
+        "recorded_dollars_complete_items": 0.016331774999999993,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 0.9047619047619048,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          375.9398496240602,
+          484.85413839891453
+        ],
+        "dollar_interval": [
+          0.09991594530218677,
+          0.15154995833333335
+        ]
+      },
+      {
+        "name": "J2_then_code:W_A",
+        "order": [
+          "J2",
+          "code:W_A"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.42689431818181794,
+        "recorded_dollars_complete_items": 0.056350049999999964,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.41185381578947333,
+          0.4413001542591921
+        ]
+      },
+      {
+        "name": "code:W_A_then_J2",
+        "order": [
+          "code:W_A",
+          "J2"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.17455568181818182,
+        "recorded_dollars_complete_items": 0.023041350000000002,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.15630184120734908,
+          0.1932266468504586
+        ]
+      },
+      {
+        "name": "J3_then_code:W_A",
+        "order": [
+          "J3",
+          "code:W_A"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.549669696969697,
+        "recorded_dollars_complete_items": 0.07255640000000001,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.5439661833600098,
+          0.5564695127410468
+        ]
+      },
+      {
+        "name": "code:W_A_then_J3",
+        "order": [
+          "code:W_A",
+          "J3"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.26155227272727266,
+        "recorded_dollars_complete_items": 0.03452489999999999,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.23690455094537805,
+          0.286946619470381
+        ]
+      },
+      {
+        "name": "J4_then_code:W_A",
+        "order": [
+          "J4",
+          "code:W_A"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_A_then_J4",
+        "order": [
+          "code:W_A",
+          "J4"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J5_then_code:W_A",
+        "order": [
+          "J5",
+          "code:W_A"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_A_then_J5",
+        "order": [
+          "code:W_A",
+          "J5"
+        ],
+        "items": 132,
+        "valid_items": 63,
+        "invalid_items": 69,
+        "invalid_accepted": 0,
+        "valid_accepted": 63,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.27272727272725,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 132,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.8181818181818,
+          523.4468005952381
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_B",
+        "order": [
+          "code:W_B"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J1_then_code:W_B",
+        "order": [
+          "J1",
+          "code:W_B"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 85,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 431.4720812182741,
+        "dollars_per_1000": 0.2744649746192893,
+        "recorded_dollars_complete_items": 0.054069599999999995,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9042553191489362,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          381.44329896907215,
+          482.2335025380711
+        ],
+        "dollar_interval": [
+          0.2548307853706343,
+          0.29558836019001494
+        ]
+      },
+      {
+        "name": "code:W_B_then_J1",
+        "order": [
+          "code:W_B",
+          "J1"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 85,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 431.4720812182741,
+        "dollars_per_1000": 0.12451218274111672,
+        "recorded_dollars_complete_items": 0.024528899999999992,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9042553191489362,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          381.44329896907215,
+          482.2335025380711
+        ],
+        "dollar_interval": [
+          0.10445564448476913,
+          0.1463375014952153
+        ]
+      },
+      {
+        "name": "J2_then_code:W_B",
+        "order": [
+          "J2",
+          "code:W_B"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.45252487309644657,
+        "recorded_dollars_complete_items": 0.08914739999999997,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.4422464675113754,
+          0.4630777993146286
+        ]
+      },
+      {
+        "name": "code:W_B_then_J2",
+        "order": [
+          "code:W_B",
+          "J2"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.19412284263959392,
+        "recorded_dollars_complete_items": 0.038242200000000004,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.17193307885028,
+          0.2176141683695972
+        ]
+      },
+      {
+        "name": "J3_then_code:W_B",
+        "order": [
+          "J3",
+          "code:W_B"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.5564832487309644,
+        "recorded_dollars_complete_items": 0.10962720000000001,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          421.3066040106549,
+          514.7058823529412
+        ],
+        "dollar_interval": [
+          0.5494244988543752,
+          0.5636327036110971
+        ]
+      },
+      {
+        "name": "code:W_B_then_J3",
+        "order": [
+          "code:W_B",
+          "J3"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.2685954314720812,
+        "recorded_dollars_complete_items": 0.05291329999999999,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          421.3066040106549,
+          514.7058823529412
+        ],
+        "dollar_interval": [
+          0.2417324533823681,
+          0.2971385920965607
+        ]
+      },
+      {
+        "name": "J4_then_code:W_B",
+        "order": [
+          "J4",
+          "code:W_B"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_B_then_J4",
+        "order": [
+          "code:W_B",
+          "J4"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J5_then_code:W_B",
+        "order": [
+          "J5",
+          "code:W_B"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          423.2804232804233,
+          510.3119630584192
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_B_then_J5",
+        "order": [
+          "code:W_B",
+          "J5"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          423.2804232804233,
+          510.3119630584192
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_C",
+        "order": [
+          "code:W_C"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 1,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 5.0761421319796955,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          15.789473684210526
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J1_then_code:W_C",
+        "order": [
+          "J1",
+          "code:W_C"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 85,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 431.4720812182741,
+        "dollars_per_1000": 0.2744649746192893,
+        "recorded_dollars_complete_items": 0.054069599999999995,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9042553191489362,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          381.44329896907215,
+          482.2335025380711
+        ],
+        "dollar_interval": [
+          0.2548307853706343,
+          0.29558836019001494
+        ]
+      },
+      {
+        "name": "code:W_C_then_J1",
+        "order": [
+          "code:W_C",
+          "J1"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 85,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 431.4720812182741,
+        "dollars_per_1000": 0.12532994923857865,
+        "recorded_dollars_complete_items": 0.024689999999999993,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9042553191489362,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          381.44329896907215,
+          482.2335025380711
+        ],
+        "dollar_interval": [
+          0.10526746386804937,
+          0.14734788786764705
+        ]
+      },
+      {
+        "name": "J2_then_code:W_C",
+        "order": [
+          "J2",
+          "code:W_C"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.45252487309644657,
+        "recorded_dollars_complete_items": 0.08914739999999997,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.4422464675113754,
+          0.4630777993146286
+        ]
+      },
+      {
+        "name": "code:W_C_then_J2",
+        "order": [
+          "code:W_C",
+          "J2"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.1960964467005076,
+        "recorded_dollars_complete_items": 0.038631,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.17301450455465595,
+          0.22086449706179703
+        ]
+      },
+      {
+        "name": "J3_then_code:W_C",
+        "order": [
+          "J3",
+          "code:W_C"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.5564832487309644,
+        "recorded_dollars_complete_items": 0.10962720000000001,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          421.3066040106549,
+          514.7058823529412
+        ],
+        "dollar_interval": [
+          0.5494244988543752,
+          0.5636327036110971
+        ]
+      },
+      {
+        "name": "code:W_C_then_J3",
+        "order": [
+          "code:W_C",
+          "J3"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.2713969543147208,
+        "recorded_dollars_complete_items": 0.05346519999999999,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          421.3066040106549,
+          514.7058823529412
+        ],
+        "dollar_interval": [
+          0.24292972216748765,
+          0.3018904320367077
+        ]
+      },
+      {
+        "name": "J4_then_code:W_C",
+        "order": [
+          "J4",
+          "code:W_C"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_C_then_J4",
+        "order": [
+          "code:W_C",
+          "J4"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 94,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 477.15736040609136,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 1.0,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          431.4695929133075,
+          524.0442961165049
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "J5_then_code:W_C",
+        "order": [
+          "J5",
+          "code:W_C"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          423.2804232804233,
+          510.3119630584192
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "code:W_C_then_J5",
+        "order": [
+          "code:W_C",
+          "J5"
+        ],
+        "items": 197,
+        "valid_items": 94,
+        "invalid_items": 103,
+        "invalid_accepted": 0,
+        "valid_accepted": 92,
+        "invalid_accepted_per_1000": 0.0,
+        "valid_accepted_per_1000": 467.005076142132,
+        "dollars_per_1000": 0.0,
+        "recorded_dollars_complete_items": 0.0,
+        "complete_cost_items": 197,
+        "missing_cost_items": 0,
+        "retention": 0.9787234042553191,
+        "ranked": true,
+        "invalid_interval": [
+          0.0,
+          0.0
+        ],
+        "valid_interval": [
+          423.2804232804233,
+          510.3119630584192
+        ],
+        "dollar_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20261123
+}
