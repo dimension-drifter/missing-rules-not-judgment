@@ -1,0 +1,14 @@
+v2/results/t2b_primary.json  byte-identical to the archive after write() with the sandbox running
+v2/results/t2b_screen.json  values identical to a sandbox rerun on seeds 20261124 and 20261125; the committed bytes are the archived file
+v2/results/t2b_screen_amended.json  values identical to that rerun with the amended rule; the committed bytes are the archived file
+v2/results/t2b_screen_compare.json  archived bytes; the counts are 0 of 15 and 8 of 15, matching the two screen files
+v2/results/t2b_corrected.json  byte-identical to the archive after write_report()
+v2/results/t2b_corrected_summary.md  byte-identical to the archive after write_report()
+v2/results/t2c_primary.json  byte-identical to the archive after write_t2c_results()
+v2/results/t2c_breakdown.json  byte-identical to the archive after write_t2c_results()
+v2/results/t2c_coverage.json  byte-identical to the archive after write_t2c_results()
+v2/results/t2c_dev_eligibility.json  archived bytes; the five shares match dev_eligibility on v2/data/dev/t2c_dev.jsonl
+v2/results/t2c_summary.md  byte-identical to the archive after write_t2c_results()
+v2/results/oracle_check_sheet.csv  byte-identical to the archive after write_t2c_results()
+v2/results/exploratory.json  rerun of the original function on the released logs. The panel blocks match the archived snapshot. The J1 and J2 own-subsets do not: the snapshot has J1 on 143 invalid plans and the rerun has J1 on 235, because the released test log includes the completed J1 and J2 verdicts
+v2/results/format_split.json  post hoc file written by v2/analysis/format_split.py. Invalid plans are 151 substantive and 84 format_only. The judge and code false-accept counts match the precomputed table, including J4 on 139 substantive plans
