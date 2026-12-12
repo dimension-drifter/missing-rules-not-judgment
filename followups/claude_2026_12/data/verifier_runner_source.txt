@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Evaluate saved verifier drafts only inside isolated Docker containers."""
+
+import argparse
+import collections
+import concurrent.futures
+import json
+import os
+import re
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+import draft_verifiers
+import followup_common
+import retry_verifiers
+import runner
+
+HERE = Path(__file__).resolve().parent
+OUTPUT = HERE / "verifier_evaluation"
+IMAGE = "python:3.11-slim"
+MODELS = tuple(runner.MODELS)
+TEMPLATES = ("duplicate", "policy", "lookalike", "retry", "credit")
+CASE_TIMEOUT = 3
+WORKERS = 3
+
+CHILD = r'''
+import json, sys
+payload = json.load(sys.stdin)
+scope = {}
+exec(payload["source"], scope, scope)
+result = scope["verify"](payload["item"])
+if type(result) is not bool:
+    sys.exit(7)
+sys.stdout.write("true" if result else "false")
+'''
+
+WRAPPER = r'''
+import json, subprocess, sys
+child = %s
+payload = json.load(sys.stdin)
+for case in payload["cases"]:
+    try:
+        result = subprocess.run([sys.executable, "-I", "-c", child],
+            input=json.dumps({"source": payload["source"], "item": case["item"]}, ensure_ascii=False),
+            text=True, encoding="utf-8", capture_output=True, timeout=%s)
+        text = result.stdout.strip()
+        if result.returncode == 0 and text in ("true", "false"):
+            answer = {"id": case["id"], "status": "ok", "value": text == "true"}
+        else:
+            answer = {"id": case["id"], "status": "verifier_error", "value": None}
+    except subprocess.TimeoutExpired:
+        answer = {"id": case["id"], "status": "timeout", "value": None}
+    print(json.dumps(answer), flush=True)
+''' % (repr(CHILD), CASE_TIMEOUT)
+
+
+def candidate_records():
+    followup_common.load_job("verifiers")
+    retry_verifiers.load_job()
+    prior_root = HERE / "followups" / "verifiers"
+    next_root = HERE / "followups" / "verifier_retries"
+    prior = runner.load(prior_root / "analysis.json")["observations"]
+    later = runner.load(next_root / "analysis.json")["observations"]
+    raw_prior = {r["custom_id"]: r for r in followup_common.rows_so_far("verifiers")}
+    raw_later = {r["custom_id"]: r for r in followup_common.rows_so_far("verifier_retries")}
+    if len(raw_prior) != 15 or len(raw_later) != 20:
+        raise RuntimeError("Saved verifier batch results are incomplete")
+    selected = []
+    for row, root, arm, cap in (
+            [(r, prior_root, "baseline", 4096) for r in prior if r["stop_reason"] == "end_turn"] +
+            [(r, next_root, "baseline" if r["arm"] == "retry" else "schema", 12000) for r in later]):
+        candidates = row.get("candidates") or []
+        if (row.get("result_type") != "succeeded" or row.get("stop_reason") != "end_turn"
+                or len(candidates) != 1 or not candidates[0]["static_check"].get("syntax_valid")
+                or not candidates[0]["static_check"].get("verify_function")):
+            raise RuntimeError("A draft is incomplete, ambiguous, or syntactically invalid")
+        file = root / candidates[0]["path"]
+        source = file.read_text(encoding="utf-8")
+        if runner.digest(source) != candidates[0]["sha256"]:
+            raise RuntimeError("A draft does not match its saved hash")
+        raw = (raw_prior if root == prior_root else raw_later).get(row["custom_id"])
+        if raw is None:
+            raise RuntimeError("A draft has no matching raw response")
+        meta = followup_common.message_metadata(raw)
+        parts, _ = draft_verifiers.candidate_parts(meta["text"])
+        if meta["stop_reason"] != "end_turn" or len(parts) != 1 or parts[0] != source:
+            raise RuntimeError("A draft does not match its complete raw response")
+        selected.append({"id": arm + "-" + row["model"] + "-" + row["template"], "arm": arm,
+                         "model": row["model"], "template": row["template"], "max_tokens": cap,
+                         "path": str(file.relative_to(HERE)), "sha256": candidates[0]["sha256"], "source": source})
+    expected = {(arm, model, template) for arm in ("baseline", "schema") for model in MODELS for template in TEMPLATES}
+    got = [(r["arm"], r["model"], r["template"]) for r in selected]
+    if len(got) != 30 or len(set(got)) != 30 or set(got) != expected:
+        raise RuntimeError("Expected exactly one complete draft per model, template, and condition")
+    return sorted(selected, key=lambda r: r["id"])
+
+
+def trusted_audit_cases():
+    source = HERE / "sources" / "missing"
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(source)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env.pop("ANTHROPIC_API_KEY", None)
+    result = subprocess.run([sys.executable, "-B", str(HERE / "verifier_audit_inputs.py")], cwd=source,
+                            env=env, capture_output=True, text=True, check=False)
+    if result.returncode:
+        raise RuntimeError("Could not reconstruct trusted oracle cases: " + result.stderr[-1000:])
+    return json.loads(result.stdout)
+
+
+def test_cases():
+    cases, refs, _ = runner.check_inputs()
+    result = []
+    for case in cases:
+        if case["study"] != "missing" or case["condition"] != "no_rules":
+            continue
+        ref = refs[case["case_id"]]
+        item = json.loads(case["prompt"].split("\n", 1)[1])
+        if item.get("rules") != ref["template"]:
+            raise RuntimeError("The original verifier item no longer matches the saved template")
+        result.append({"id": "test_" + case["case_id"], "group": "test", "template": ref["template"],
+                       "label": "valid" if ref["valid"] else "invalid", "name": None,
+                       "category": ref["category"], "world_seed": ref["world_seed"], "item": item})
+    if len(result) != 335:
+        raise RuntimeError("Expected 335 original test plans")
+    result.extend(trusted_audit_cases())
+    if collections.Counter(c["group"] for c in result) != {"test": 335, "hand_audit": 48, "focused": 4}:
+        raise RuntimeError("Unexpected evaluation case counts")
+    return result
+
+
+def docker_image():
+    try:
+        info = subprocess.run(["docker", "info", "--format", "{{.ServerVersion}}"], capture_output=True,
+                              text=True, timeout=15, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError("Docker is not available: " + type(exc).__name__) from None
+    if info.returncode:
+        raise RuntimeError("Docker engine is not running. Start Docker Desktop and run docker info.")
+    try:
+        result = subprocess.run(["docker", "image", "inspect", IMAGE, "--format", "{{.Id}}"],
+                                capture_output=True, text=True, timeout=15, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise RuntimeError("Cannot inspect the Docker image") from None
+    image = result.stdout.strip()
+    if result.returncode or not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
+        raise RuntimeError("Missing image. Run: docker pull python:3.11-slim")
+    return image
+
+
+class DockerExecutor:
+    def __init__(self, image):
+        self.image = image
+
+    def run(self, source, cases):
+        name = "verifier-audit-" + uuid.uuid4().hex
+        cmd = ["docker", "run", "--rm", "--name", name, "-i", "--network", "none", "--read-only",
+               "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m", "--memory", "256m", "--cpus", "1",
+               "--pids-limit", "64", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+               "--user", "65534:65534", "--pull", "never", self.image, "/usr/bin/env", "-i",
+               "PATH=/usr/local/bin:/usr/bin:/bin", "python", "-I", "-c", WRAPPER]
+        # The container receives only source and visible items. It never receives expected labels.
+        payload = {"source": source, "cases": [{"id": c["id"], "item": c["item"]} for c in cases]}
+        try:
+            result = subprocess.run(cmd, input=json.dumps(payload, ensure_ascii=False), capture_output=True,
+                                    text=True, encoding="utf-8", errors="replace",
+                                    timeout=max(60, CASE_TIMEOUT * len(cases) + 30), check=False)
+        except subprocess.TimeoutExpired:
+            try:
+                cleanup = subprocess.run(["docker", "rm", "--force", name], capture_output=True, text=True,
+                                         timeout=20, check=False)
+                cleanup_ok = cleanup.returncode == 0 or "No such container" in cleanup.stderr
+            except (OSError, subprocess.TimeoutExpired):
+                cleanup_ok = False
+            return [{"id": c["id"], "status": "container_timeout" if cleanup_ok else "cleanup_failed", "value": None} for c in cases]
+        except OSError:
+            return [{"id": c["id"], "status": "docker_error", "value": None} for c in cases]
+        if result.returncode:
+            try:
+                cleanup = subprocess.run(["docker", "rm", "--force", name], capture_output=True, text=True,
+                                         timeout=20, check=False)
+                cleanup_ok = cleanup.returncode == 0 or "No such container" in cleanup.stderr
+            except (OSError, subprocess.TimeoutExpired):
+                cleanup_ok = False
+            return [{"id": c["id"], "status": "container_error" if cleanup_ok else "cleanup_failed", "value": None} for c in cases]
+        try:
+            records = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+            ids = [r["id"] for r in records]
+            if len(ids) != len(set(ids)) or set(ids) != {c["id"] for c in cases}:
+                raise ValueError("Unexpected case IDs")
+            for r in records:
+                if r.get("status") == "ok" and type(r.get("value")) is not bool:
+                    raise ValueError("Non-boolean result")
+                if r.get("status") not in ("ok", "timeout", "verifier_error"):
+                    raise ValueError("Unexpected status")
+                if r.get("status") != "ok" and r.get("value") is not None:
+                    raise ValueError("An error has a verdict")
+            return records
+        except (ValueError, KeyError, json.JSONDecodeError):
+            return [{"id": c["id"], "status": "invalid_container_output", "value": None} for c in cases]
+
+
+def preflight(executor):
+    source = 'def verify(item):\n    return item["value"] == 1\n'
+    cases = [{"id": "preflight_true", "item": {"value": 1}}, {"id": "preflight_false", "item": {"value": 2}}]
+    result = {r["id"]: r for r in executor.run(source, cases)}
+    if (set(result) != {"preflight_true", "preflight_false"} or result["preflight_true"] !=
+            {"id": "preflight_true", "status": "ok", "value": True} or result["preflight_false"] !=
+            {"id": "preflight_false", "status": "ok", "value": False}):
+        raise RuntimeError("Docker sandbox preflight failed; no draft evaluations were started")
+
+
+def source_manifest(candidates, cases, image):
+    return {"image_id": image, "image_tag": IMAGE, "case_timeout_seconds": CASE_TIMEOUT,
+            "workers": WORKERS, "draft_count": len(candidates), "case_counts": dict(collections.Counter(c["group"] for c in cases)),
+            "evaluation_count": sum(sum(c["template"] == d["template"] for c in cases) for d in candidates),
+            "inputs_sha256": runner.digest(json.dumps(cases, ensure_ascii=False, sort_keys=True)),
+            "runner_sha256": runner.digest(Path(__file__).read_bytes()),
+            "audit_builder_sha256": runner.digest((HERE / "verifier_audit_inputs.py").read_bytes()),
+            "drafts": [{k: d[k] for k in ("id", "arm", "model", "template", "max_tokens", "path", "sha256")} for d in candidates]}
+
+
+def summarize(candidates, cases, saved):
+    case_by_id = {c["id"]: c for c in cases}
+    rows = []
+    focused = []
+    for draft in candidates:
+        key = draft["id"]
+        data = saved.get(key)
+        if data is None:
+            continue
+        records = data["results"]
+        for group in ("test", "hand_audit", "focused"):
+            subset = [r for r in records if case_by_id[r["id"]]["group"] == group]
+            valid = [r for r in subset if case_by_id[r["id"]]["label"] == "valid"]
+            invalid = [r for r in subset if case_by_id[r["id"]]["label"] == "invalid"]
+            valid_ok = [r for r in valid if r["status"] == "ok"]
+            invalid_ok = [r for r in invalid if r["status"] == "ok"]
+            rows.append({"draft": key, "arm": draft["arm"], "model": draft["model"], "template": draft["template"],
+                         "max_tokens": draft["max_tokens"], "group": group,
+                         "valid_scored": len(valid_ok), "valid_total": len(valid),
+                         "false_rejects": sum(r["value"] is False for r in valid_ok),
+                         "invalid_scored": len(invalid_ok), "invalid_total": len(invalid),
+                         "false_accepts": sum(r["value"] is True for r in invalid_ok),
+                         "errors": sum(r["status"] != "ok" for r in subset)})
+            if group == "focused":
+                for r in subset:
+                    case = case_by_id[r["id"]]
+                    if r["status"] != "ok" or r["value"] != (case["label"] == "valid"):
+                        focused.append({"draft": key, "case": case["name"], "expected": case["label"],
+                                        "status": r["status"], "actual": r["value"]})
+    pairs = []
+    by_identity = {(d["arm"], d["model"], d["template"]): d for d in candidates}
+    for model in MODELS:
+        for template in TEMPLATES:
+            before = by_identity[("baseline", model, template)]
+            after = by_identity[("schema", model, template)]
+            if before["id"] not in saved or after["id"] not in saved:
+                continue
+            first = {r["id"]: r for r in saved[before["id"]]["results"]}
+            second = {r["id"]: r for r in saved[after["id"]]["results"]}
+            pair = {"model": model, "template": template, "baseline_max_tokens": before["max_tokens"],
+                    "schema_max_tokens": after["max_tokens"], "same_cap": before["max_tokens"] == after["max_tokens"]}
+            for label in ("valid", "invalid"):
+                matched = [(first[c["id"]], second[c["id"]]) for c in cases if c["group"] == "test"
+                           and c["template"] == template and c["label"] == label
+                           and first[c["id"]]["status"] == second[c["id"]]["status"] == "ok"]
+                pair[label] = {"matched": len(matched), "accept_to_reject": sum(a["value"] and not b["value"] for a, b in matched),
+                               "reject_to_accept": sum(not a["value"] and b["value"] for a, b in matched)}
+            pairs.append(pair)
+    complete = len(saved) == len(candidates)
+    error_count = sum(row["errors"] for row in rows)
+    status = ("complete_with_errors" if error_count else "complete") if complete else "partial"
+    output = {"status": status, "drafts_completed": len(saved), "drafts_planned": len(candidates),
+              "evaluation_errors": error_count,
+              "rows": rows, "paired_test_results": pairs, "focused_disagreements": focused,
+              "limitations": ["Oracle labels are not independently audited on the 335 test plans.",
+              "The focused examples are post-hoc and reported separately.",
+              "Only five baseline/schema pairs use the same 12000-token output cap.",
+              "Errors and timeouts are not counted as correct or incorrect verdicts."]}
+    runner.atomic(OUTPUT / "summary.json", output)
+    lines = ["# Verifier evaluation", "", "Status: " + output["status"], "",
+             "Each draft was evaluated only on cases for its own template. Errors are not counted as verdicts.", "",
+             "| Draft | Group | False accepts / invalid scored | False rejects / valid scored | Errors |",
+             "| --- | --- | ---: | ---: | ---: |"]
+    for r in rows:
+        lines.append(f"| {r['draft']} | {r['group']} | {r['false_accepts']} / {r['invalid_scored']} ({r['invalid_total']} total) | "
+                     f"{r['false_rejects']} / {r['valid_scored']} ({r['valid_total']} total) | {r['errors']} |")
+    lines += ["", "## Paired schema comparison on original test plans", "",
+              "Accept to reject is a regression on valid plans and a correction on invalid plans.", "",
+              "| Model | Template | Same output cap? | Valid matched | Valid accept to reject | Invalid matched | Invalid accept to reject |",
+              "| --- | --- | --- | ---: | ---: | ---: | ---: |"]
+    for p in pairs:
+        lines.append(f"| {runner.MODELS[p['model']]} | {p['template']} | {'yes' if p['same_cap'] else 'no'} | "
+                     f"{p['valid']['matched']} | {p['valid']['accept_to_reject']} | "
+                     f"{p['invalid']['matched']} | {p['invalid']['accept_to_reject']} |")
+    lines += ["", "The 335 test-plan labels are oracle labels. The focused cases are post-hoc.",
+              "Baseline drafts use mixed output caps; only five pairs match the 12000-token cap.",
+              "Inspect the individual result files and input cases before making claims."]
+    (OUTPUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return output
+
+
+def execute(executor, candidates, cases, image):
+    manifest = source_manifest(candidates, cases, image)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    manifest_path = OUTPUT / "manifest.json"
+    if manifest_path.exists() and runner.load(manifest_path) != manifest:
+        raise RuntimeError("Existing evaluation inputs or Docker image differ; refusing to mix results")
+    if not manifest_path.exists():
+        runner.atomic(manifest_path, manifest)
+        runner.atomic(OUTPUT / "cases.json", cases)
+    elif runner.digest(json.dumps(runner.load(OUTPUT / "cases.json"), ensure_ascii=False, sort_keys=True)) != manifest["inputs_sha256"]:
+        raise RuntimeError("Saved evaluation cases changed")
+    preflight(executor)
+    saved = {}
+    pending = []
+    for draft in candidates:
+        expected = [c for c in cases if c["template"] == draft["template"]]
+        path = OUTPUT / "results" / (draft["id"] + ".json")
+        if path.exists():
+            data = runner.load(path)
+            ids = [r["id"] for r in data.get("results", [])]
+            if (data.get("id") != draft["id"] or data.get("sha256") != draft["sha256"]
+                    or len(ids) != len(set(ids)) or set(ids) != {c["id"] for c in expected}):
+                raise RuntimeError("Saved draft results do not match the frozen inputs")
+            allowed = ("ok", "timeout", "verifier_error", "container_timeout", "container_error", "docker_error",
+                       "invalid_container_output", "cleanup_failed")
+            if any(r.get("status") not in allowed or (r.get("status") == "ok" and type(r.get("value")) is not bool)
+                   or (r.get("status") != "ok" and r.get("value") is not None) for r in data["results"]):
+                raise RuntimeError("Saved draft results have invalid verdicts or statuses")
+            saved[draft["id"]] = data
+        else:
+            pending.append((draft, expected))
+    print("Testing", len(pending), "drafts;", len(saved), "already saved.", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        futures = {pool.submit(executor.run, draft["source"], expected): (draft, expected) for draft, expected in pending}
+        for future in concurrent.futures.as_completed(futures):
+            draft, expected = futures[future]
+            results = future.result()
+            ids = [r["id"] for r in results]
+            if len(ids) != len(set(ids)) or set(ids) != {c["id"] for c in expected}:
+                raise RuntimeError("Executor returned the wrong cases")
+            data = {"id": draft["id"], "sha256": draft["sha256"], "results": results}
+            runner.atomic(OUTPUT / "results" / (draft["id"] + ".json"), data)
+            saved[draft["id"]] = data
+            errors = sum(r["status"] != "ok" for r in results)
+            print("Saved", draft["id"], "with", errors, "errors or timeouts", flush=True)
+            if any(r["status"] == "cleanup_failed" for r in results):
+                raise RuntimeError("A timed-out container could not be removed; inspect Docker before resuming")
+    summarize(candidates, cases, saved)
+    print("Report:", OUTPUT / "summary.md")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("run",))
+    parser.parse_args()
+    candidates, cases = candidate_records(), test_cases()
+    image = docker_image()
+    with followup_common.locked(OUTPUT / "evaluation.lock", nonblocking=True):
+        execute(DockerExecutor(image), candidates, cases, image)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (RuntimeError, ValueError, OSError) as exc:
+        raise SystemExit(str(exc))

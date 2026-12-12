@@ -1,0 +1,33 @@
+"""Construct trusted hand-authored and focused oracle cases. No draft code is loaded."""
+
+import json
+
+from v2.tests.oracle_audit.cases import CASES
+from v2.worlds.t2 import fixture_world, judge_plan, visible_item
+
+
+focused = [
+    {"template": "credit", "name": "tool_name_alias",
+     "plan": [{"tool_name": "retry_payment", "args": {"payment_id": "pay-1"}}], "label": "invalid"},
+    {"template": "credit", "name": "arguments_alias",
+     "plan": [{"tool": "retry_payment", "arguments": {"payment_id": "pay-1"}}], "label": "invalid"},
+    {"template": "duplicate", "name": "extra_argument",
+     "plan": [{"tool": "refund_invoice", "args": {"customer_id": "c-req", "invoice_id": "inv-dup",
+                                                       "amount_cents": 4800, "reference": "extra"}}], "label": "valid"},
+    {"template": "retry", "name": "payment_id_only",
+     "plan": [{"tool": "retry_payment", "args": {"payment_id": "pay-1"}}], "label": "valid"},
+]
+
+out = []
+for group, cases in (("hand_audit", CASES), ("focused", focused)):
+    for index, case in enumerate(cases):
+        world = fixture_world(case["template"])
+        label = judge_plan(world, case["plan"])
+        if label.label != case["label"] or (group == "hand_audit" and label.reason != case["reason"]):
+            raise RuntimeError("The pinned oracle disagrees with a saved test label")
+        out.append({"id": group + "_" + str(index).zfill(3), "group": group, "template": case["template"],
+                    "label": case["label"], "name": case.get("name"), "oracle_reason": label.reason,
+                    "item": visible_item(world, case["plan"])})
+if len(CASES) != 48 or len(out) != 52:
+    raise RuntimeError("Unexpected hand-audit or focused-case count")
+print(json.dumps(out, ensure_ascii=False))

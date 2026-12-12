@@ -277,8 +277,8 @@ def two_questions(split: dict) -> Path:
     ax.xaxis.grid(True, color=GRID, linewidth=1)
     ax.yaxis.grid(True, color=GRID, linewidth=1)
     ax.set_axisbelow(True)
-    ax.set_xlabel("Naming slips accepted (right action, misnamed field), of 150")
-    ax.set_ylabel("Wrong actions accepted, of 85")
+    ax.set_xlabel("Naming slips accepted (right action, misnamed field), of scored plans")
+    ax.set_ylabel("Wrong actions accepted, of scored plans")
     handles = [
         plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITH, label="Judge given the rules (t2c)"),
         plt.Line2D([], [], marker="s", linestyle="", markersize=9, color=CODE, label="Code verifier"),
@@ -289,7 +289,7 @@ def two_questions(split: dict) -> Path:
         "Given the rules, 7 of 8 checkers accept under 5% of wrong actions. They split on format",
         "Lower: fewer wrong actions accepted. Further left: stricter about a correct action whose field is misnamed.",
     )
-    _note(fig, "J4 is scored on 80 wrong and 134 slip plans. Source: v2/results/format_split.json.")
+    _note(fig, "J4 is scored on 80 wrong and 134 slip plans. W_A is scored on 149 slips and errored on one. Source: v2/results/format_split.json.")
     path = OUT / "two_questions.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)

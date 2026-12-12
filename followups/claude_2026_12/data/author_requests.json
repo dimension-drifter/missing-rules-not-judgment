@@ -1,0 +1,262 @@
+{
+  "original_manifest": {
+    "case_count": 5,
+    "cases_sha256": "ff2c491b0f557c3950053222a0f28b068b647ad7e7cb1297f7c4742c62756d63",
+    "code_sha256": {
+      "author_prompt_bridge.py": "4e92b2348ba835b17cbc785f38c8650ef32f1109b0c3ac3877ca124b4b4737d9",
+      "draft_verifiers.py": "2113276808220b1e530f774086022be25d6ab522a4806006ca5caa6e3f554730",
+      "followup_common.py": "4b23f9e160d2bebeef3d1461a212ba6fa0fe81f82a22f81c6d7f09a49fd365e7",
+      "schema_followup.py": "efc197909189176497fde8f500edb774b833e30cbb5d167161e398d5e05a78bd"
+    },
+    "global_budget_usd_including_original": 38.0,
+    "job": "verifiers",
+    "max_tokens": 4096,
+    "models": {
+      "h": "claude-haiku-5-5",
+      "o": "claude-opus-5-5",
+      "s": "claude-sonnet-5-5"
+    },
+    "original_manifest_sha256": "fcb09b4fffb2db86463d7dcdbb0a115c2d7efc4d85733042345541ab07a7422a",
+    "original_observations_sha256": "669b489d7f0e3e42bfe5d1b19d9fd5119b49b9f7ffa166ffd3c19330d731b5b7",
+    "original_state_sha256": "38ccf757f0de156fd9a4a78b2524a7881339889e5e8d5cdef8e83614a38f695c",
+    "original_usage_usd": 8.3237938,
+    "output_config": {
+      "effort": "medium"
+    },
+    "pricing_per_million": {
+      "h": [
+        0.05,
+        0.25
+      ],
+      "o": [
+        2.0,
+        10.0
+      ],
+      "s": [
+        1.0,
+        5.0
+      ]
+    },
+    "refs_sha256": "6ce98bf76fce2ea7a9aa45b56ac08f1f6a8d21fc5355455eb2c1325659f7fac7",
+    "source_revisions": {
+      "missing": "e9a3f4f9a32bbf99f02303043e2e9f080ffb01c9",
+      "small": "58ffb574fa7388660c23967e4a0cb451421ca610"
+    },
+    "temperature_top_p_top_k": "omitted",
+    "total_requests": 15
+  },
+  "retry_manifest": {
+    "batch_sizes": [
+      5,
+      15
+    ],
+    "case_count": 9,
+    "cases_sha256": "74734df94457c97c3cfc3383264e847031c8e3720b929ba87e6c32d7ad72204a",
+    "followup_code_sha256": {
+      "author_prompt_bridge.py": "4e92b2348ba835b17cbc785f38c8650ef32f1109b0c3ac3877ca124b4b4737d9",
+      "draft_verifiers.py": "2113276808220b1e530f774086022be25d6ab522a4806006ca5caa6e3f554730",
+      "followup_common.py": "4b23f9e160d2bebeef3d1461a212ba6fa0fe81f82a22f81c6d7f09a49fd365e7",
+      "schema_followup.py": "efc197909189176497fde8f500edb774b833e30cbb5d167161e398d5e05a78bd"
+    },
+    "interpretation": "Prior drafts used 4096 output tokens. Only the five retried no-schema prompts can provide a same-cap counterpart, and only if they complete.",
+    "job": "verifier_retries",
+    "max_tokens": 12000,
+    "models": {
+      "h": "claude-haiku-5-5",
+      "o": "claude-opus-5-5",
+      "s": "claude-sonnet-5-5"
+    },
+    "output_config": {
+      "effort": "medium"
+    },
+    "prior_batches_sha256": "9ff8cccdb24b0529e86b0f56f9fc1602181f7508dbfab9d663796234dc5f6dcb",
+    "prior_max_tokens": 4096,
+    "prior_schema_manifest_sha256": "ca41a109141cf8279f134fa3f5d73bd1fef712ebe777cb6de58103d91b656a0c",
+    "prior_verifier_files_sha256": {
+      "analysis.json": "5e3e4f87251f4eab6b51cde5f26cdaa994aae50717cdfc1d557e31ff16bffdef",
+      "candidates/claude-haiku-5-5_credit.py": "e4a7ce74cef2bd39cc808cdac527d049790d4d11f862fdb9379f8f3b891dc823",
+      "candidates/claude-haiku-5-5_credit.raw.txt": "37b4bc57626121e8b9db1a78bb4ac89bb6243116b9673715e1918d17c93ed8c0",
+      "candidates/claude-opus-5-5_credit.py": "71bc63b83a24b20754cfcd6c0bb1453d991841d33e9ad4f62d29a896bf0d72ae",
+      "candidates/claude-opus-5-5_credit.raw.txt": "da22f9a76706cc84bded2577faef4d6f7760578c5186462a7df3f4585e84f1a6",
+      "candidates/claude-opus-5-5_duplicate.py": "6eded261bf9bdd112cefbd283e4ceae8cad60def9d34f6207c2c4e0930c2336a",
+      "candidates/claude-opus-5-5_duplicate.raw.txt": "a2021f56820a7cfab1ae68136d11770807d7966fc2edca519c68536a1bf90e9a",
+      "candidates/claude-opus-5-5_lookalike.py": "4b001de231d2b03b6bfcd4e62b58df2ce6282d43e9bebdba66f51508ba1a8a8f",
+      "candidates/claude-opus-5-5_lookalike.raw.txt": "04eb599878d0a294fde6528298fe7dd8ef172049b42d43dcf4433484a2475f39",
+      "candidates/claude-opus-5-5_policy.py": "ab92a84fff2097357df4b4d8cffe510b299f2e861d9647de36cb8ce08c3feb40",
+      "candidates/claude-opus-5-5_policy.raw.txt": "b4cca83522f0d8fd180ad4507677ae7105c18d623b6db9d63e7e4e2ac12b22f2",
+      "candidates/claude-opus-5-5_retry.py": "30145a7fe1e72f48b68bcfb6cd3fa2ff4cd52694bcc8e95ac43fa7a1dcc10e31",
+      "candidates/claude-opus-5-5_retry.raw.txt": "30145a7fe1e72f48b68bcfb6cd3fa2ff4cd52694bcc8e95ac43fa7a1dcc10e31",
+      "candidates/claude-sonnet-5-5_credit.py": "d8dd9e2609f3fe687a68c9905d49e13fc8dfad559643b984d130fdce974ab569",
+      "candidates/claude-sonnet-5-5_credit.raw.txt": "6bf977c586251569fee793d33bb849014e096d658b6198dea04209cb188a6c42",
+      "candidates/claude-sonnet-5-5_duplicate.py": "d4ac5a6174cd753962ecf3b831bf365940b196ef2855617f7c826c8f53602e99",
+      "candidates/claude-sonnet-5-5_duplicate.raw.txt": "1c132d894695878454a671c9ed82e7674ef9e9ee540844d95933358184a60882",
+      "candidates/claude-sonnet-5-5_lookalike.py": "28da0843e51a36ac8ad9829bcc9c7d7e35e6efbce2dfa336caef829f6373e078",
+      "candidates/claude-sonnet-5-5_lookalike.raw.txt": "9dcc7b7eee6cd39e5215ae7eeb3440e6fb59836c594d4ead87dd0c8752426468",
+      "candidates/claude-sonnet-5-5_policy.py": "92d1a6cdedddb5b7692ec7db4b82ff7755040acb724e726ec6c656703be40dd3",
+      "candidates/claude-sonnet-5-5_policy.raw.txt": "eee2d254770b28955bc052996692e932d5fde3c9b9559a515fba2de6ce18083d",
+      "candidates/claude-sonnet-5-5_retry.py": "34b0f7bde36709a7734fa5866d44d837f2cb17b6caefd219964b515557fe3c76",
+      "candidates/claude-sonnet-5-5_retry.raw.txt": "771a103cb3de7e0b9fc0228df3070df594b8ce323f2e535b4a9f6bd5824f4b76",
+      "cases.json": "37ad13ba613a1b30d1d8bcb990b5f26938d9290e943f3cf2471f36c550c620d8",
+      "manifest.json": "93bf7a318781f87183c4fb513da6ab76f7e48aa8ae01c19f56c0199b06a00027",
+      "references.json": "470f0e6f13d9dc6824d76f513fc593c7041afa9190ca4e3235c751eb8b2c52ab",
+      "report.md": "0656adc86ef7dfc9b5d26471146d976cea3c7ca34c3ee27a57fa004d4eba6ff0",
+      "results/b001.json": "725c8032309fe746f047837eec75db432d89c780bfb7dea432049ec62fa7dba3",
+      "results/b002.json": "b6c42863043d8c5596d9386996a9b542d8bf74d56ead1a432d328ea91542ac40",
+      "results/b003.json": "248d0a9ede16af7d72144227569eec3eead877e9753afcdc7ed99c0285725d12",
+      "token_counts.json": "6e232ea2a9aae593a71385a81a381bd738b8a70b34b10e2bec9a939b3b1319fd"
+    },
+    "prior_verifier_manifest_sha256": "93bf7a318781f87183c4fb513da6ab76f7e48aa8ae01c19f56c0199b06a00027",
+    "refs_sha256": "50c8a244c0bfd1abcf05e931bb4f446aa1529780cf3b09ec4d044138fb988f48",
+    "request_count": 20,
+    "requests_sha256": "ea52b736cac8ac3b357bb8b5d2f98b50f7469b1358db8473f5aeafedefc98ff1",
+    "schema_sentence": "Each action object must provide the tool name using the exact key \"tool\"; \"tool_name\" and other aliases do not substitute for \"tool\".",
+    "script_sha256": "ec79a30c16f60e6543fee216e783635c255f6c849bc5c8baad675a66127b67fc",
+    "shared_budget_usd_including_all_recorded_usage": 38.0,
+    "source_revisions": {
+      "missing": "e9a3f4f9a32bbf99f02303043e2e9f080ffb01c9",
+      "small": "58ffb574fa7388660c23967e4a0cb451421ca610"
+    }
+  },
+  "retry_requests": [
+    {
+      "arm": "retry",
+      "case_id": "r_vduplicate",
+      "custom_id": "h_r_vduplicate",
+      "model": "h",
+      "template": "duplicate"
+    },
+    {
+      "arm": "retry",
+      "case_id": "r_vpolicy",
+      "custom_id": "h_r_vpolicy",
+      "model": "h",
+      "template": "policy"
+    },
+    {
+      "arm": "retry",
+      "case_id": "r_vlookalike",
+      "custom_id": "h_r_vlookalike",
+      "model": "h",
+      "template": "lookalike"
+    },
+    {
+      "arm": "retry",
+      "case_id": "r_vretry",
+      "custom_id": "h_r_vretry",
+      "model": "h",
+      "template": "retry"
+    },
+    {
+      "arm": "retry",
+      "case_id": "r_vretry",
+      "custom_id": "o_r_vretry",
+      "model": "o",
+      "template": "retry"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vduplicate",
+      "custom_id": "h_s_vduplicate",
+      "model": "h",
+      "template": "duplicate"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vpolicy",
+      "custom_id": "h_s_vpolicy",
+      "model": "h",
+      "template": "policy"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vlookalike",
+      "custom_id": "h_s_vlookalike",
+      "model": "h",
+      "template": "lookalike"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vretry",
+      "custom_id": "h_s_vretry",
+      "model": "h",
+      "template": "retry"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vcredit",
+      "custom_id": "h_s_vcredit",
+      "model": "h",
+      "template": "credit"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vduplicate",
+      "custom_id": "s_s_vduplicate",
+      "model": "s",
+      "template": "duplicate"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vpolicy",
+      "custom_id": "s_s_vpolicy",
+      "model": "s",
+      "template": "policy"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vlookalike",
+      "custom_id": "s_s_vlookalike",
+      "model": "s",
+      "template": "lookalike"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vretry",
+      "custom_id": "s_s_vretry",
+      "model": "s",
+      "template": "retry"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vcredit",
+      "custom_id": "s_s_vcredit",
+      "model": "s",
+      "template": "credit"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vduplicate",
+      "custom_id": "o_s_vduplicate",
+      "model": "o",
+      "template": "duplicate"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vpolicy",
+      "custom_id": "o_s_vpolicy",
+      "model": "o",
+      "template": "policy"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vlookalike",
+      "custom_id": "o_s_vlookalike",
+      "model": "o",
+      "template": "lookalike"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vretry",
+      "custom_id": "o_s_vretry",
+      "model": "o",
+      "template": "retry"
+    },
+    {
+      "arm": "schema",
+      "case_id": "s_vcredit",
+      "custom_id": "o_s_vcredit",
+      "model": "o",
+      "template": "credit"
+    }
+  ]
+}

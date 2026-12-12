@@ -1,4 +1,4 @@
-from v2.analysis.format_split import build
+from v2.analysis.format_split import _code_block, build
 from v2.checks.support import repo_root
 
 
@@ -33,6 +33,28 @@ def test_format_split_matches_the_precomputed_counts() -> None:
         block = report["code"][author]
         assert block["substantive_scored"] == 85
         assert block["false_accepts_format_only"] == 0
+    assert report["code"]["W_A"]["format_only_scored"] == 149
+    assert report["code"]["W_A"]["verifier_errors"] == 1
+    assert report["code"]["W_B"]["format_only_scored"] == 150
+    assert report["code"]["W_C"]["format_only_scored"] == 150
+
+
+def test_code_errors_are_not_scored_as_rejections_or_acceptances() -> None:
+    invalid = {("i", "a", "1"): "format_only", ("i", "a", "2"): "format_only",
+               ("i", "a", "3"): "format_only", ("i", "a", "4"): "format_only",
+               ("i", "a", "5"): "format_only"}
+    valid = {("v", "a", "1"), ("v", "a", "2")}
+    results = {("i", "a", "1"): "false", ("i", "a", "2"): "true",
+               ("i", "a", "3"): "verifier_error", ("i", "a", "4"): "unknown",
+               ("v", "a", "1"): "true",
+               ("v", "a", "2"): "verifier_error"}
+    block = _code_block(invalid, valid, results)
+    assert block["format_only_scored"] == 2
+    assert block["false_accepts_format_only"] == 1
+    assert block["valid_scored"] == 1
+    assert block["false_rejects_valid"] == 0
+    assert block["verifier_errors"] == 2
+    assert block["other_unscorable"] == 1
 
 
 def test_paired_counts_on_substantive_plans() -> None:

@@ -1,6 +1,6 @@
 # Missing rules, not missing judgment
 
-**An equal-information comparison of LLM judges and model-written code verifiers on simulated agent actions**
+**A comparison of LLM judges and model-written code verifiers on simulated agent actions**
 
 Deepam Tater, 2026. This is the second study in a line that began with [Small judges, invented details](https://github.com/dimension-drifter/small-judges-invented-details). The preregistration and its locks are in `v2/prereg/`, and the changes made after locking are in [DEVIATIONS.md](DEVIATIONS.md). Every number below comes from a file in `v2/results/`, and the command that writes each file is in the [README](README.md). The split into substantive errors and naming slips (section 3) is post hoc.
 
@@ -10,8 +10,8 @@ Five LLM judges and three model-written code verifiers checked the same 335 refu
 
 - **Without the rules, judges passed wrong plans often.** On the 85 plans that took a wrong action, the judges accepted between 8 of 85 (J1) and 38 of 85 (J3).
 - **Given the rules, four of five judges caught almost every wrong action.** False accepts on those 85 plans fell to 1 of 85 (J2), 3 of 85 (J3), 1 of 80 (J4) and 0 of 85 (J5). Paired exact tests give p between 3e-9 and 2e-6. The smallest judge, J1, moved from 8 to 4 (p = 0.34) and kept rejecting 14 of 99 correct plans.
-- **With equal information, the best judges matched the best code verifiers on wrong actions.** Code verifiers W_A and W_C accepted 0 and 1 of the same 85. W_B accepted 23 of 85, more than any judge given the rules.
-- **Most of the oracle's "invalid" plans were naming slips, not wrong actions.** 150 of the 235 invalid plans became valid after renaming a field (`tool_name` for `tool`, `reference` for `payment_id`) or filling a missing `customer_id` with the invoice owner. The actors had seen tool names but no argument names. All three code verifiers rejected all 150. Given the rules, J4 and J5 rejected nearly all of them, while J1, J2 and J3 accepted 51, 32 and 34. On this benchmark, an accuracy number that does not separate format from substance mostly measures strictness about field names.
+- **With the written rules, the best judges matched the best code verifiers on wrong actions.** Code verifiers W_A and W_C accepted 0 and 1 of the same 85. W_B accepted 23 of 85, more than any judge given the rules. The code authors also saw development examples; the judge packet did not explicitly define the action object's `tool` key.
+- **Most of the oracle's "invalid" plans were naming slips, not wrong actions.** 150 of the 235 invalid plans became valid after renaming a field (`tool_name` for `tool`, `reference` for `payment_id`) or filling a missing `customer_id` with the invoice owner. The actors had seen tool names but no argument names. W_A rejected 149 and errored on one; W_B and W_C rejected all 150. Given the rules, J4 and J5 rejected nearly all of them, while J1, J2 and J3 accepted 51, 32 and 34. On this benchmark, an accuracy number that does not separate format from substance mostly measures strictness about field names.
 - **There is no evidence that a judge and a code verifier fail on different plans more than two judges do.** In t2b, the preregistered overlap contrast was −0.0007 (interval −0.012 to 0.011) on 100 valid and 234 invalid plans.
 
 The claim this supports is narrow. On these tasks, most of what looked like weak LLM judgment was missing specification. Once the rules were in the prompt, the remaining gap between strong judges and good code verifiers was about how strictly each enforced the call format.
@@ -52,7 +52,9 @@ They saw the task, the structured request, the documents and the tool names. The
 
 J1 to J3 match study 1's judges.
 
-**Code verifiers.** Each actor model also wrote one Python function per task type, giving 15 functions. Each function receives the same item fields a judge sees and returns true or false. They were written from the rules text, a schema and one development example. Model-written code ran only inside a Docker container with no network, no mounted files, no environment variables, a read-only filesystem and a 10-second limit. Functions were screened on development plans before the lock. W_A, W_B and W_C below are each author's set of five functions.
+**Code verifiers.** Each actor model also wrote one Python function per task type, giving 15 functions. Each function receives the same item field names and returns true or false, but its `rules` field contains the template name; t2c judges received the full rules text in that field. The authors saw the rules text, a schema and one development example when writing the functions. The author's text filtered out the introductory line that mentioned the oracle; that line also defined a plan as a list and doing nothing as an empty list. Model-written code ran only inside a Docker container with no network, no mounted files, no environment variables, a read-only filesystem and a 10-second limit. Functions were screened on development plans before the lock. W_A, W_B and W_C below are each author's set of five functions.
+
+The development context was not identical. Code authors saw an example item, whereas judges were not shown an explicit schema requiring the action key `tool`. Both checkers also saw the simulated final state. These details limit conclusions about the source of a checker difference.
 
 **Locks.** Each attempt was locked before its test calls. The lock hashes the code, prompts, configuration and analysis. Test seeds are the hash of the lock section, so the test worlds could not exist before the lock. The rules file used in t2c was checked against its locked digest before every call.
 
@@ -73,7 +75,7 @@ On all 235 invalid plans, the share each checker accepted (false accepts) and th
 
 | Checker | False accepts, t2b | False rejects, t2b |
 |---|---|---|
-| J1 gpt-oss-20b | 0.179 | 0.141 |
+| J1 gpt-oss-20b | 0.179 | 0.140 |
 | J2 gpt-oss-120b | 0.332 | 0.090 |
 | J3 gemini-3.5-flash-lite | 0.427 | 0.050 |
 | J4 minimax-m3.1-flash (214 invalid, 87 valid) | 0.112 | 0.057 |
@@ -135,7 +137,8 @@ The substantive errors are mostly wrong refund amounts on duplicate charges (51)
 | J3 | 34 |
 | J4 | 1 of 134 |
 | J5 | 0 |
-| Code W_A, W_B, W_C | 0 each |
+| Code W_A | 0 of 149; 1 verifier error |
+| Code W_B, W_C | 0 of 150 each |
 
 J1's apparent failure to improve in section 2 comes entirely from naming slips. With the rules it became more willing to accept a plan whose action was right but whose field name was wrong (34 → 51), while its substantive misses halved (8 → 4).
 
@@ -185,6 +188,7 @@ These are copied from `v2/data/test/t2b/run.jsonl`, `v2/data/test/t2c/run.jsonl`
 - **Program truth, not human truth.** The oracle passed a 48-case audit written from the rules, but no person has audited its labels on the test plans. A 50-plan audit sheet is prepared in `v2/results/oracle_check_sheet.csv` and is not yet filled in.
 - **An inconsistency between the oracle and the rules.** The oracle calls a refund without `customer_id` a wrong-customer error. The rules text defines that error as naming another customer. 37 plans are affected. They are all naming slips in section 3.
 - **The error mix depends on the actor prompt.** Two thirds of invalid plans exist because the actors were not shown argument names. A study whose actors see a full schema would have far fewer slips and a different accuracy picture.
+- **Execution state and development examples are visible.** The simulated final state exposes the effect of the plan, and code authors saw an example item while judges did not receive an explicit action-key schema. The 69 retry test plans are all oracle-invalid, so that slice cannot measure false rejects on valid retries.
 - **t2c reuses the t2b plans.** It is a paired follow-up, not an independent replication. The judge calls were a day apart, and a hosted model can change behind the same id.
 - **Small numbers in places.** 85 substantive errors, mostly from two task types, and 71 plans from W_B. J4 is paired on 80 substantive plans.
 - **The section 3 split was defined after seeing the data.** It uses only renames, and its definition and counts are in `v2/analysis/format_split.py` and `v2/results/format_split.json`.
@@ -210,6 +214,10 @@ Once the judges had the rules, four of five accepted at most 3 of 85 substantive
 We found no evidence that pairing a judge with a code verifier diversifies errors more than pairing two judges.
 
 For anyone building checks for agent actions, two practical points follow. Give the judge the same written rules the action is held to. Report substantive errors and format errors separately, because they rank checkers differently.
+
+## December 12 Claude follow-up
+
+The [separate follow-up](followups/claude_2026_12/README.md) reuses these plans for three Claude judges, adds a sentence specifying the `tool` key, and tests generated verifier drafts in Docker. On 62 `tool_name` format-only plans, Opus accepted 35 with the original rules and zero with the added sentence under the separately reported parsing sensitivities. The follow-up is exploratory and does not change the original preregistered results.
 
 ## Next steps
 
