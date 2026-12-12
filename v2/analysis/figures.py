@@ -129,8 +129,8 @@ def rules_effect(split: dict) -> Path:
                handletextpad=0.3, columnspacing=1.6)
     _title(
         fig,
-        "Given the written rules, four of five judges stop passing wrong actions",
-        "Same 85 substantively wrong plans and same judges in both attempts. Only the rules text was added to the judge prompt.",
+        "Given the written rules, four of five judges accept at most 3 wrong actions",
+        "Same plans and judges in both attempts. Only the rules text was added to the judge prompt.",
     )
     _note(
         fig,
@@ -166,7 +166,7 @@ def invalid_mix(split: dict) -> Path:
     segments = [
         (substantive, WRONG, "Wrong action", "white"),
         (reference, SLIP, "payment id passed\nas reference", INK),
-        (tool_name, SLIP, "tool_name\nin place of tool", INK),
+        (tool_name, SLIP, "tool_name only\nin place of tool", INK),
         (customer, SLIP, "customer_id\nmissing", INK),
     ]
     left = 0
@@ -206,10 +206,10 @@ def invalid_mix(split: dict) -> Path:
                   handletextpad=0.4, columnspacing=1.6)
     _title(
         fig,
-        f"{slips} of the {substantive + slips} plans the oracle rejected took the right action",
-        "The actors saw tool names but not argument names. A plan counts as a naming slip if three renames, and nothing else, make it valid.",
+        f"{slips} of the {substantive + slips} rejected plans became valid after format fixes",
+        "The actors saw tool names but not argument names. A plan is a naming slip if specified key fixes make it valid.",
     )
-    _note(fig, "Post hoc split. Source: v2/results/format_split.json.")
+    _note(fig, "Post hoc split. The reference group includes 15 tool_name cases; the customer group includes 6. Source: v2/results/format_split.json.")
     path = OUT / "invalid_mix.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -352,10 +352,10 @@ def design() -> Path:
                     arrowprops=dict(arrowstyle="-|>", color=INK_2, lw=1.2, shrinkA=0, shrinkB=0))
 
     ax.text(2, 48, "Study design", fontsize=13.5, fontweight="bold", color=INK, va="top")
-    ax.text(2, 44.2, "One set of plans, three kinds of checker, one program that knows the right answer.",
+    ax.text(2, 44.2, "One set of plans, three kinds of checker, one program that supplies the labels.",
             fontsize=10, color=INK_2, va="top")
     box(2, 11, 27, 25, "335 agent plans",
-        "Three models each propose one\nrefund or payment action in a\nsimulated company.\n132 worlds, 5 task types.\n\n"
+        "Three models propose plans for\nrefund or payment tasks in a\nsimulated company.\n132 worlds, 5 task types.\n\n"
         "A program executes every plan\nand labels it: 100 valid,\n235 invalid.")
     box(41, 29, 44, 10, "Judges, attempt t2b",
         "Five LLM judges see the task, request, documents,\ntool names and the plan. No written rules.", edge=WITHOUT)

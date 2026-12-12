@@ -2,6 +2,8 @@
 
 This is a December 12, 2026 exploratory follow-up. It reuses the original test plans and oracle labels. It is not part of the original preregistration or an independent replication.
 
+The figures in the main README and write-up show the original study. The Claude follow-up results appear in the tables below.
+
 Recorded batch usage was $7.829 for the 2,190 judge calls, $3.807 for the 1,005 schema calls, $0.252 for the first 15 author calls, and $0.308 for the 20 retry and schema-author calls. These figures use reported tokens and the recorded batch prices; they do not include local compute.
 
 ## Judges and the tool-key sentence
@@ -9,6 +11,8 @@ Recorded batch usage was $7.829 for the 2,190 judge calls, $3.807 for the 1,005 
 Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 each judged all 335 plans without the rules and with the rules. Each also judged 60 selected plans with the final state and state difference withheld. A further call on each plan added one sentence requiring the action's tool name to use the `tool` key. This last intervention was chosen after inspecting the initial results.
 
 The original strict parser is primary. For each model, the table compares the same plans for which both responses were scorable. The two denominators show matched pairs out of all 85 oracle-labeled substantive errors and all 62 format-only plans using `tool_name` without `tool`. Counts are false accepts before and after the intervention.
+
+![Claude substantive errors, matched false accepts with and without rules, by model and parser.](substantive_rules.png)
 
 | Model | Rules: matched substantive plans | Without rules | With rules | Tool-key sentence: matched plans | Original rules | Added sentence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -59,3 +63,5 @@ python followups/claude_2026_12/reproduce.py
 ```
 
 It checks data hashes and recomputes the reported verdict and Docker counts from saved results. It makes no model calls and does not execute the generated Python drafts. The gzip JSONL files contain the input packets, raw responses, draft source, oracle cases, and per-case Docker outcomes. The saved Docker runner and audit-builder source are included as text for inspection; they reflect the original local layout and are not a standalone replay command. Paths in the Docker manifest record that original layout; draft source is embedded in `verifier_drafts.jsonl.gz`. `protocol.json` records model settings, parser rules, costs, and source revisions. `expected.json` retains the full prior analysis, including the separately labeled parsing tiers.
+
+Run `python followups/claude_2026_12/figures.py` to verify the saved counts and redraw the follow-up figure.

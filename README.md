@@ -14,7 +14,7 @@ Five LLM judges and three model-written code verifiers checked the same 335 agen
 
 ![Of the 235 plans the oracle rejected, 85 took a wrong action and 150 took the right action with a misnamed or missing field. The exclusive groups are 66 using reference for payment id, 41 using only tool_name for tool, and 43 missing customer_id; some in the first and third groups also use tool_name. Wrong actions concentrate in the duplicate-charge (51) and credit-note (26) tasks.](figures/invalid_mix.png)
 
-![Scatter of each checker given the rules: naming slips accepted against wrong actions accepted. J5, J4 and two code verifiers sit at the origin. J1, J2 and J3 accept 21 to 34 percent of naming slips but few wrong actions. The gpt-oss-120b code verifier rejects all slips but accepts 27 percent of wrong actions.](figures/two_questions.png)
+![Scatter of each checker given the rules: naming slips accepted against wrong actions accepted. J5, J4 and two code verifiers cluster near the origin. J1, J2 and J3 accept 21 to 34 percent of naming slips but few wrong actions. The gpt-oss-120b code verifier rejects all slips but accepts 27 percent of wrong actions.](figures/two_questions.png)
 
 On these tasks, most apparent judge failure was missing specification. The remaining gap is about how strictly each checker enforces call format. **Read the full write-up: [WRITEUP.md](WRITEUP.md).**
 
