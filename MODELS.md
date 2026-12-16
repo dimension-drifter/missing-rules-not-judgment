@@ -25,6 +25,8 @@ These calls are not in `v2/runs/calls.jsonl`. The saved batch responses are in `
 
 | Role | Requested and returned id | Settings | Price, in / out |
 | --- | --- | --- | --- |
-| Haiku 5.5, judge and author | claude-haiku-5-5 | batch, medium effort, 4096 tokens. Five truncated author calls were retried at 12000, as were the sentence-conditioned drafts. | 0.05 / 0.25 |
-| Sonnet 5.5, judge and author | claude-sonnet-5-5 | same settings | 1.00 / 5.00 |
-| Opus 5.5, judge and author | claude-opus-5-5 | same settings | 2.00 / 10.00 |
+| Haiku 5.5, judge and author | claude-haiku-5-5 | batch, medium effort; initial author and judge calls used 4096 tokens | 0.05 / 0.25 |
+| Sonnet 5.5, judge and author | claude-sonnet-5-5 | same initial settings | 1.00 / 5.00 |
+| Opus 5.5, judge and author | claude-opus-5-5 | same initial settings | 2.00 / 10.00 |
+
+Four Haiku author responses and one Opus author response were truncated and retried at 12000 tokens. All sentence-conditioned author calls used 12000 tokens.

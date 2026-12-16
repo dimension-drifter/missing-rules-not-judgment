@@ -2,11 +2,11 @@
 
 **A comparison of LLM judges and model-written code verifiers on simulated agent actions.**
 
-Five LLM judges and three model-written code verifiers checked the same 335 agent plans in a simulated company, where a program defines the correct answer. In the first attempt the judges did not see the written rules the code verifiers were built from. In a second, separately locked attempt they saw them, and nothing else changed.
+In November, five LLM judges and three sets of model-written code verifiers checked 335 agent plans in a simulated company, where a program defines the label. In the first attempt the judges did not see the written rules. In a second, separately locked attempt they saw them, and nothing else changed. Three Claude judges and Claude-written drafts later used the same plans in an exploratory run.
 
-![Study design. 335 plans from three actor models are checked by five LLM judges without the written rules (t2b), by the same judges with the rules (t2c), and by Python code verifiers written from the rules. Every verdict is scored against a program's label.](figures/design.png)
+![Study design. The November locked study and the December exploratory Claude run evaluate the same 335 plans with judges and code verifiers.](figures/design.png)
 
-![False accepts of substantive errors before and after the rules. November judges: J5 20 to 0 of 85, J2 28 to 1 of 85, J4 24 to 1 of 80, J3 38 to 3 of 85, J1 8 to 4 of 85. December strict parser: Haiku 25 to 3 of 85, Sonnet 3 to 0 of 15, Opus no matched pair of 85. Code verifiers accepted 0, 1 and 23 of 85.](figures/rules_effect.png)
+![False accepts of substantive errors before and after rules for the November and December judges. Original code sets accepted 0, 1 and 23 of 85; the three unscreened Claude baseline code sets accepted 0 of 85 each.](figures/rules_effect.png)
 
 - On the 85 plans that took a wrong action, giving the November judges the rules cut false accepts from 28 to 1 (gpt-oss-120b), 38 to 3 (gemini-3.5-flash-lite), 24 to 1 of 80 (minimax-m3.1-flash) and 20 to 0 (nemotron-3-ultra). That puts them level with the best code verifiers, which accepted 0 and 1, and ahead of the weakest, which accepted 23.
 - On 12 December, Haiku 5.5, Sonnet 5.5, and Opus 5.5 judged the same plans. Strict parsing is primary. Haiku went from 25 to 3 false accepts of 85 matched substantive plans. Sonnet went from 3 to 0 of 15. Opus had no strict matched pair of 85, which is not zero errors.
@@ -15,7 +15,7 @@ Five LLM judges and three model-written code verifiers checked the same 335 agen
 
 ![Of the 235 plans the oracle rejected, 85 took a wrong action and 150 took the right action with a misnamed or missing field. The exclusive groups are 66 using reference for payment id, 41 using only tool_name for tool, and 43 missing customer_id; some in the first and third groups also use tool_name. Wrong actions concentrate in the duplicate-charge (51) and credit-note (26) tasks.](figures/invalid_mix.png)
 
-![Scatter of each checker given the rules: naming slips accepted against wrong actions accepted. J5, J4 and two code verifiers cluster near the origin. J1, J2 and J3 accept 21 to 34 percent of naming slips but few wrong actions. The gpt-oss-120b code verifier rejects all slips but accepts 27 percent of wrong actions.](figures/two_questions.png)
+![Rules-only false accepts for November judges, original verifiers and December Haiku. Low-coverage Sonnet and Opus, and the Claude baseline code sets, appear as counts at right.](figures/two_questions.png)
 
 On these tasks, most apparent judge failure was missing specification. The remaining gap is about how strictly each checker enforces call format. The 12 December Claude run is in that same account. Its raw responses and offline check are in [`followups/claude_2026_12/`](followups/claude_2026_12/README.md). **Read the full write-up: [WRITEUP.md](WRITEUP.md).**
 
@@ -33,7 +33,7 @@ This is the second study in a line of work on how reliable automated checkers of
 | [WRITEUP.md](WRITEUP.md) | Question, setup, results, examples, limits, related work |
 | [DEVIATIONS.md](DEVIATIONS.md) | Every change made after the preregistration was locked, with dates |
 | [MODELS.md](MODELS.md) | Every model, its settings, returned ids and prices |
-| `figures/` | The figures in this README and the write-up, drawn from `v2/results/` by `v2/analysis/figures.py` |
+| `figures/` | The figures in this README and the write-up, drawn from `v2/results/` and the saved Claude responses by `v2/analysis/figures.py` |
 | `v2/prereg/` | Preregistration, the lock file with hashes of the frozen code and prompts, and dated amendments |
 | `v2/worlds/` | The simulated company, the written rules (`t2_rules.md`) and the oracle |
 | `v2/verifiers/` | Judge prompt and packet, code-verifier authoring, screen and Docker sandbox |

@@ -90,12 +90,60 @@ def _claude_strict_substantive():
     return [(names[model], summary[model]) for model in ("h", "s", "o")]
 
 
+def _claude_strict_rules_only():
+    import sys
+
+    follow = ROOT / "followups" / "claude_2026_12"
+    sys.path.insert(0, str(follow))
+    from reproduce import verify
+
+    verified = verify()["judges"]
+    result = {}
+    for model in ("h", "s", "o"):
+        rules = verified[model]["strict"]["all"]["rules"]
+        slips, substantive = rules["format_only"], rules["substantive"]
+        result[model] = {
+            "false_accepts_format_only": slips["errors"], "format_only_scored": slips["scorable"],
+            "false_accepts_substantive": substantive["errors"], "substantive_scored": substantive["scorable"],
+        }
+    return result
+
+
+def _claude_baseline_code():
+    import sys
+
+    follow = ROOT / "followups" / "claude_2026_12"
+    sys.path.insert(0, str(follow))
+    from reproduce import read_jsonl, verify
+
+    verify()
+    cases = {case["id"]: case for case in read_jsonl("verifier_cases.jsonl.gz")}
+    drafts = read_jsonl("verifier_drafts.jsonl.gz")
+    results = read_jsonl("verifier_results.jsonl.gz")
+    summary = {}
+    for model in ("h", "s", "o"):
+        ids = {draft["id"] for draft in drafts if draft["arm"] == "baseline" and draft["model"] == model}
+        if len(ids) != 5:
+            raise ValueError("Expected five baseline drafts per Claude model")
+        block = {}
+        for category in ("format_only", "substantive"):
+            selected = [result for result in results if result["draft_id"] in ids
+                        and cases[result["id"]]["group"] == "test"
+                        and cases[result["id"]]["category"] == category]
+            if any(result["status"] != "ok" for result in selected):
+                raise ValueError("A baseline verifier result is unscorable")
+            block["false_accepts_" + category] = sum(result["value"] is True for result in selected)
+            block[category + "_scored"] = len(selected)
+        summary[model] = block
+    return summary
+
+
 def rules_effect(split: dict) -> Path:
     paired = split["paired_t2b_to_t2c"]
     code = split["code"]
     order = ["J5", "J2", "J4", "J3", "J1"]
     claude = _claude_strict_substantive()
-    fig, ax = plt.subplots(figsize=(10, 7.4))
+    fig, ax = plt.subplots(figsize=(11, 9.0))
     fig.subplots_adjust(left=0.34, right=0.96, top=0.84, bottom=0.14)
     rows = []
     for judge in order:
@@ -106,12 +154,18 @@ def rules_effect(split: dict) -> Path:
     for author in ("W_A", "W_C", "W_B"):
         block = code[author]
         rows.append(("code", author, None, block["false_accepts_substantive"], block["substantive_scored"]))
+    claude_code = _claude_baseline_code()
+    for model, name in (("h", "Haiku 5.5 baseline code"), ("s", "Sonnet 5.5 baseline code"),
+                        ("o", "Opus 5.5 baseline code")):
+        block = claude_code[model]
+        rows.append(("claude_code", name, None, block["false_accepts_substantive"], block["substantive_scored"]))
     positions = []
     y = 0.0
     claude_at = len(order)
     code_at = len(order) + len(claude)
+    claude_code_at = code_at + len(code)
     for index, _row in enumerate(rows):
-        if index in (claude_at, code_at):
+        if index in (claude_at, code_at, claude_code_at):
             y -= 0.55
         positions.append(y)
         y -= 1.0
@@ -127,10 +181,11 @@ def rules_effect(split: dict) -> Path:
 
     for row, pos in zip(rows, positions):
         kind = row[0]
-        if kind == "code":
+        if kind in ("code", "claude_code"):
             _name, _before, after, n = row[1:]
             after_pct = 100 * after / n
-            ax.scatter([after_pct], [pos], s=90, marker="s", color=CODE, zorder=4, edgecolors="white", linewidths=2)
+            ax.scatter([after_pct], [pos], s=90, marker="s" if kind == "code" else "P",
+                       color=CODE if kind == "code" else WRONG, zorder=4, edgecolors="white", linewidths=2)
             ax.text(after_pct + 1.3, pos, f"{after}/{n}", va="center", ha="left", fontsize=9.5, color=INK)
             continue
         if kind == "claude" and row[4] == 0:
@@ -156,15 +211,16 @@ def rules_effect(split: dict) -> Path:
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Share of substantively wrong plans accepted (lower is better)")
-    for boundary in (claude_at, code_at):
+    for boundary in (claude_at, code_at, claude_code_at):
         divider = (positions[boundary - 1] + positions[boundary]) / 2
         ax.axhline(divider, color=RULE, linewidth=1)
     handles = [
         plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITHOUT, label="Without the written rules"),
         plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITH, label="With the written rules"),
-        plt.Line2D([], [], marker="s", linestyle="", markersize=9, color=CODE, label="Code verifier"),
+        plt.Line2D([], [], marker="s", linestyle="", markersize=8, color=CODE, label="November code"),
+        plt.Line2D([], [], marker="P", linestyle="", markersize=8, color=WRONG, label="December baseline code"),
     ]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.33, 0.90), ncol=3, frameon=False, fontsize=9.5,
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.33, 0.90), ncol=2, frameon=False, fontsize=9,
                handletextpad=0.3, columnspacing=1.6)
     _title(
         fig,
@@ -173,8 +229,7 @@ def rules_effect(split: dict) -> Path:
     )
     _note(
         fig,
-        "J4 is paired on 80 of 85. Sonnet's strict row is 15 of 85. Opus has no strict matched pair. "
-        "Sources: v2/results/format_split.json and followups/claude_2026_12/data/.",
+        "J4: 80/85 pairs; Sonnet: 15/85; Opus: none. December baseline code was not development-screened.",
     )
     path = OUT / "rules_effect.png"
     fig.savefig(path, dpi=200)
@@ -248,7 +303,7 @@ def invalid_mix(split: dict) -> Path:
         f"{slips} of the {substantive + slips} rejected plans became valid after format fixes",
         "The actors saw tool names but not argument names. A plan is a naming slip if specified key fixes make it valid.",
     )
-    _note(fig, "Post hoc split. The reference group includes 15 tool_name cases; the customer group includes 6. Source: v2/results/format_split.json.")
+    _note(fig, "Post hoc split, same plans in both runs. Reference includes 15 tool_name cases; customer includes 6.")
     path = OUT / "invalid_mix.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -258,14 +313,17 @@ def invalid_mix(split: dict) -> Path:
 def two_questions(split: dict) -> Path:
     t2c = split["t2c"]
     code = split["code"]
+    claude = _claude_strict_rules_only()
+    claude_code = _claude_baseline_code()
     points = []
     for judge in ("J1", "J2", "J3", "J4", "J5"):
         block = t2c[judge]
         points.append(("judge", judge, block))
     for author in ("W_A", "W_B", "W_C"):
         points.append(("code", author, code[author]))
-    fig, ax = plt.subplots(figsize=(10, 6.2))
-    fig.subplots_adjust(left=0.09, right=0.97, top=0.82, bottom=0.15)
+    points.append(("claude", "Haiku", claude["h"]))
+    fig, ax = plt.subplots(figsize=(12.5, 6.5))
+    fig.subplots_adjust(left=0.08, right=0.68, top=0.82, bottom=0.15)
     offsets = {
         "J1": (0.0, 1.9, "center"),
         "J2": (1.2, -1.6, "left"),
@@ -285,13 +343,16 @@ def two_questions(split: dict) -> Path:
         "W_A": "code by gpt-6-luna",
         "W_B": "code by gpt-oss-120b",
         "W_C": "code by gemini-3.5-flash-lite",
+        "Haiku": "Haiku 5.5, Dec",
     }
-    cluster = ("J5", "W_A", "W_C", "J4")
+    cluster = ("J5", "W_A", "W_C", "J4", "Haiku")
     for kind, name, block in points:
         x = 100 * block["false_accepts_format_only"] / block["format_only_scored"]
         y = 100 * block["false_accepts_substantive"] / block["substantive_scored"]
         if kind == "judge":
             ax.scatter([x], [y], s=170, marker="o", color=WITH, edgecolors="white", linewidths=2, zorder=3)
+        elif kind == "claude":
+            ax.scatter([x], [y], s=100, marker="D", color=WITHOUT, edgecolors="white", linewidths=1.5, zorder=4)
         else:
             ax.scatter([x], [y], s=55, marker="s", color=CODE, edgecolors="white", linewidths=1.5, zorder=4)
         if name in cluster:
@@ -306,7 +367,7 @@ def two_questions(split: dict) -> Path:
         wrong_text = f"{block['false_accepts_substantive']}/{block['substantive_scored']}"
         lines.append(f"{short[name]:<31}{slips_text:>7}    {wrong_text:>5}")
     lines[0] = f"{'Near the origin':<31}{'slips':>7}    {'wrong':>5}"
-    ax.text(5.5, 14.5, "\n".join(lines), fontsize=8.8, color=INK, va="center", family="DejaVu Sans Mono",
+    ax.text(5.5, 15.5, "\n".join(lines), fontsize=8.2, color=INK, va="center", family="DejaVu Sans Mono",
             linespacing=1.55)
     ax.plot([1.0, 5.2], [2.0, 10.6], color=RULE, linewidth=1, zorder=1)
     ax.set_xlim(-3, 40)
@@ -319,16 +380,32 @@ def two_questions(split: dict) -> Path:
     ax.set_xlabel("Naming slips accepted (right action, misnamed field), of scored plans")
     ax.set_ylabel("Wrong actions accepted, of scored plans")
     handles = [
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITH, label="Judge given the rules (t2c)"),
-        plt.Line2D([], [], marker="s", linestyle="", markersize=9, color=CODE, label="Code verifier"),
+        plt.Line2D([], [], marker="o", linestyle="", markersize=8, color=WITH, label="November judge"),
+        plt.Line2D([], [], marker="D", linestyle="", markersize=7, color=WITHOUT, label="December Haiku"),
+        plt.Line2D([], [], marker="s", linestyle="", markersize=8, color=CODE, label="Original code verifier"),
     ]
     ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=9.5)
+    right = ["DECEMBER JUDGES, STRICT", "rules-only     slips    wrong"]
+    for key, name in (("h", "Haiku"), ("s", "Sonnet"), ("o", "Opus")):
+        block = claude[key]
+        slip = f"{block['false_accepts_format_only']}/{block['format_only_scored']}"
+        wrong = f"{block['false_accepts_substantive']}/{block['substantive_scored']}"
+        right.append(f"{name:<12}{slip:>7}   {wrong:>7}")
+    right.extend(["", "Sonnet and Opus are not plotted:", "too few answers were scorable.", "These zeros are not error rates", "on the full plan set.", "", "DECEMBER BASELINE CODE"])
+    for key, name in (("h", "Haiku"), ("s", "Sonnet"), ("o", "Opus")):
+        block = claude_code[key]
+        slip = f"{block['false_accepts_format_only']}/{block['format_only_scored']}"
+        wrong = f"{block['false_accepts_substantive']}/{block['substantive_scored']}"
+        right.append(f"{name:<12}{slip:>7}   {wrong:>7}")
+    right.append("Not development-screened.")
+    fig.text(0.70, 0.72, "\n".join(right), ha="left", va="top", fontsize=8.6,
+             family="DejaVu Sans Mono", color=INK, linespacing=1.5)
     _title(
         fig,
-        "Given the rules, 7 of 8 checkers accept under 5% of wrong actions. They split on format",
-        "Lower: fewer wrong actions accepted. Further left: stricter about a correct action whose field is misnamed.",
+        "Rules-only false accepts on naming slips and wrong actions",
+        "Points use scored cases. Low-coverage December judges are reported separately at right.",
     )
-    _note(fig, "J4 is scored on 80 wrong and 134 slip plans. W_A is scored on 149 slips and errored on one. Source: v2/results/format_split.json.")
+    _note(fig, "J4: 80 wrong and 134 slips. W_A: 149 slips and one error. December counts are rules-only, not paired counts.")
     path = OUT / "two_questions.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -363,10 +440,10 @@ def overlap(t2b: dict, corrected: dict, t2c: dict) -> Path:
     ax.set_xlabel("Judge-and-code overlap minus judge-and-judge overlap (95% interval)")
     _title(
         fig,
-        "Judge and code errors overlap about as much as two judges' errors do",
+        "Locked t2b: no detected difference in judge and code error overlap",
         "Excess joint false-accept rate. Below 0 would mean errors overlap less across checker kinds. Filled: met its sample minimum.",
     )
-    _note(fig, "Screened sets exclude the duplicate and retry tasks, which hold 54 of the 85 wrong actions. Sources: t2b_primary.json, t2b_corrected.json, t2c_primary.json.")
+    _note(fig, "November only; Claude was not in this contrast. Screened sets omit duplicate and retry tasks, with 54 of 85 wrong actions.")
     path = OUT / "overlap.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -374,10 +451,10 @@ def overlap(t2b: dict, corrected: dict, t2c: dict) -> Path:
 
 
 def design() -> Path:
-    fig = plt.figure(figsize=(10, 5.0))
+    fig = plt.figure(figsize=(10, 7.0))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 50)
+    ax.set_ylim(0, 70)
     ax.axis("off")
 
     def box(x, y, w, h, title, body, edge=RULE):
@@ -390,21 +467,23 @@ def design() -> Path:
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                     arrowprops=dict(arrowstyle="-|>", color=INK_2, lw=1.2, shrinkA=0, shrinkB=0))
 
-    ax.text(2, 48, "Study design", fontsize=13.5, fontweight="bold", color=INK, va="top")
-    ax.text(2, 44.2, "One set of plans, three kinds of checker, one program that supplies the labels.",
+    ax.text(2, 68, "Study design", fontsize=13.5, fontweight="bold", color=INK, va="top")
+    ax.text(2, 64.4, "One plan set, a locked November study, and a later exploratory Claude run.",
             fontsize=10, color=INK_2, va="top")
-    box(2, 11, 27, 25, "335 agent plans",
+    box(2, 20, 27, 29, "335 agent plans",
         "Three models propose plans for\nrefund or payment tasks in a\nsimulated company.\n132 worlds, 5 task types.\n\n"
         "A program executes every plan\nand labels it: 100 valid,\n235 invalid.")
-    box(41, 29, 44, 10, "Judges, attempt t2b",
-        "Five LLM judges see the task, request, documents,\ntool names and the plan. No written rules.", edge=WITHOUT)
-    box(41, 16, 44, 10, "Same judges, attempt t2c",
-        "Identical inputs, plus the full written rules text.\nNo other change.", edge=WITH)
-    box(41, 3, 44, 10, "Code verifiers",
-        "Each actor model wrote one Python check per task,\nfrom the written rules. Run in a sealed sandbox.", edge=CODE)
-    for y in (34, 21, 8):
+    box(41, 48, 44, 10, "November judges, locked study",
+        "Five judges score plans without rules (t2b),\nthen with the written rules (t2c).", edge=WITH)
+    box(41, 35, 44, 10, "November code verifiers",
+        "Three authors each write five checks.\nThe checks are development-screened.", edge=CODE)
+    box(41, 22, 44, 10, "December Claude judges, exploratory",
+        "Three judges: without/with rules and a tool-key\nsentence. Outcomes also withheld on 60 plans.", edge=WITHOUT)
+    box(41, 9, 44, 10, "December Claude verifier drafts",
+        "Three authors produce 15 baseline and 15\nsentence-conditioned drafts, without screening.", edge=CODE)
+    for y in (53, 40, 27, 14):
         arrow(29.8, 23.5, 40.6, y)
-    ax.text(87, 21, "Each verdict\nis scored\nagainst the\nprogram's\nlabel.", fontsize=9.2, color=INK_2, va="center")
+    ax.text(87, 30, "Verdicts\nare scored\nagainst the\nprogram's\nlabel.", fontsize=9.2, color=INK_2, va="center")
     path = OUT / "design.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)

@@ -68,7 +68,7 @@ The development context was not identical. Code authors saw an example item, whe
 
 **Dates and cost.** Model calls ran from 22 to 24 November 2026. All 6,544 logged calls, including pilots and the excluded first attempt, cost $0.92.
 
-![Study design: one set of 335 plans checked by judges without the rules, the same judges with the rules, and code verifiers written from the rules, each scored against the program's label.](figures/design.png)
+![Study design: the locked November study and exploratory December Claude run evaluate the same 335 plans.](figures/design.png)
 
 ## Results
 
@@ -103,7 +103,7 @@ Same plans, same judges and settings. Only the rules text was added.
 
 Four of five judges improved sharply, and none rejected more correct plans as a result. J1 did not improve on this measure. Section 3 shows why.
 
-![False accepts of substantive errors before and after the rules. November judges are the locked attempts. December Claude rows use the strict parser. Opus has no strict matched pair.](figures/rules_effect.png)
+![False accepts for November and December judges and code verifiers. December judge rows use the strict parser; Opus has no strict matched pair. Claude baseline code drafts were not screened.](figures/rules_effect.png)
 
 The same 85 substantive errors, read with the strict parser on 12 December. A row counts only plans for which both the no-rules response and the rules response were scorable.
 
@@ -117,11 +117,11 @@ Opus has no strict matched pair. Do not read that row as zero errors.
 
 The other two parsers are sensitivities, not the primary result. Outer-fence removal leaves Haiku and Sonnet unchanged and makes Opus 25 to 0 of 85. Single-object extraction, chosen after the pilot, makes Sonnet 23 to 0 of 85 and Opus 25 to 0 of 85. Haiku stays 25 to 3 of 85 under both.
 
-![12 December Claude judges on the 85 substantive errors. Each panel is one parser. Empty rows have no matched pair.](followups/claude_2026_12/substantive_rules.png)
+![Eight judges on the 85 substantive errors. Original rows repeat unchanged; parser sensitivities apply only to Claude.](followups/claude_2026_12/substantive_rules.png)
 
 ### 3. Wrong actions versus naming slips (post hoc)
 
-The actors were given tool names but no argument names, and the request object names the failed payment `reference`. Many invalid plans therefore took the right action with a wrongly named field. A plan counts as a naming slip if the locked oracle accepts it after three renames and nothing else:
+The actors were given tool names but no argument names, and the request object names the failed payment `reference`. Many invalid plans therefore took the right action with a wrongly named field. A plan counts as a naming slip if the locked oracle accepts it after these key fixes and nothing else:
 - `tool_name` → `tool`
 - a missing `customer_id` filled with the owner of the named invoice
 - a `retry_payment` argument `reference` → `payment_id`
@@ -151,9 +151,9 @@ The substantive errors are mostly wrong refund amounts on duplicate charges (51)
 |---|---|
 | J1 | 51 of 150 |
 | J2 | 32 of 150 |
-| J3 | 34 of 149 |
+| J3 | 34 of 150 |
 | J4 | 1 of 134 |
-| J5 | 0 of 149 |
+| J5 | 0 of 150 |
 | Code W_A | 0 of 149; 1 verifier error |
 | Code W_B, W_C | 0 of 150 each |
 
@@ -169,9 +169,9 @@ Sonnet's 0 of 27 is not a result on the other 123 slips. Opus again has no stric
 
 J1's apparent failure to improve in section 2 comes entirely from naming slips. With the rules it became more willing to accept a plan whose action was right but whose field name was wrong (34 → 51), while its substantive misses halved (8 → 4).
 
-![Each checker given the rules, placed by naming slips accepted and wrong actions accepted.](figures/two_questions.png)
+![Rules-only false accepts for November judges, original verifiers and December Haiku. Low-coverage Sonnet and Opus, and Claude baseline code sets, appear as counts.](figures/two_questions.png)
 
-Whether a naming slip should count as an error depends on the system. A real tool call with a wrong argument name would fail, so the oracle's strict reading is defensible. The two readings measure different things, though, and the code verifiers' advantage over J1 to J3 in section 1 lies almost entirely in the second one. Haiku, Sonnet, and Opus are not on the scatter. Their strict coverage of these plans is incomplete, and a point at zero percent would hide that.
+Whether a naming slip should count as an error depends on the system. A real tool call with a wrong argument name would fail, so the oracle's strict reading is defensible. The two readings measure different things, though, and the code verifiers' advantage over J1 to J3 in section 1 lies almost entirely in the second one. The scatter plots Haiku under strict parsing. Sonnet and Opus appear as counts rather than points because coverage is low: Sonnet scored 31 naming slips and 19 substantive plans; Opus scored one and two. These rules-only denominators differ from the matched-pair denominators above. The three unscreened Claude baseline code sets are shown separately as counts.
 
 **December verifier drafts.** On 12 December each Claude model also wrote one Python checker per task, once from the original author prompt and once with the tool-key sentence below. That is 30 completed drafts. They are not the screened W_A, W_B, and W_C verifiers. The original verifiers were screened on development plans before the lock. These drafts were not. Ten baseline drafts used a 4096 token limit and five truncated drafts were retried at 12000. All 15 sentence-conditioned drafts used 12000. Only five pairs share an output limit, so the sentence and the limit are mixed for the other ten. The drafts saw the simulated final state. The test set has no valid retry plan and 69 invalid retry plans, so that slice cannot measure false rejects.
 
@@ -187,7 +187,7 @@ On the 62 format-only plans that use `tool_name` and not `tool`, strict parsing 
 - **t2b, screened verifiers.** The amended preregistration named the screened code verifiers for the confirmatory test. The screen left no verifier for the duplicate and retry tasks, and the screened set reached 95 valid and 102 invalid plans, short of the 100-valid minimum. Its contrast is 0.007 (−0.008 to 0.021).
 - **t2c, screened verifiers.** With all five judges, the contrast is −0.015 (−0.024 to −0.007). With J1 to J3 it is −0.050 (−0.079 to −0.023). Both are exploratory. The screened set again misses its minimum (94 valid, 103 invalid), and it excludes the duplicate and retry tasks, which hold 54 of the 85 substantive errors. Most invalid plans in that set are naming slips, where code verifiers and lenient judges disagree by construction.
 
-![Forest plot of the error-overlap contrast for each analysis, with 95% intervals. Only the two t2b all-verifier estimates met their sample minimum, and both sit on zero.](figures/overlap.png)
+![November-only error-overlap contrast with 95% intervals. Claude was not included in this test.](figures/overlap.png)
 
 ### 5. Cascades and cost
 
