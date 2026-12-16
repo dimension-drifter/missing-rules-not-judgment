@@ -289,6 +289,42 @@ def verifier_counts(drafts, cases, results, expected, author_responses):
                 require_counts(actual, wanted_pair[label], actual, (model, template, label))
 
 
+def rule_pairs(tier, category):
+    """Matched before/after accepts for one parser and one plan class.
+
+    before is the no-rules response and after is the rules response.
+    A pair counts only when both verdicts are valid or invalid.
+    planned is every saved pair of that class, including unscored ones.
+    """
+    inputs = {row["case"]["case_id"]: row for row in read_jsonl("judge_inputs.jsonl.gz")}
+    values = {}
+    for row in read_jsonl("judge_results.jsonl.gz"):
+        model, case_id = row["custom_id"].split("_", 1)
+        values[(model, case_id)] = parse(row)
+    grouped = collections.defaultdict(dict)
+    for case_id, item in inputs.items():
+        grouped[item["case"]["pair"]][item["case"]["condition"]] = case_id
+    report = {}
+    for model in MODELS:
+        pairs = []
+        planned = 0
+        for group in grouped.values():
+            if "no_rules" not in group or "rules" not in group:
+                continue
+            if inputs[group["no_rules"]]["reference"]["category"] != category:
+                continue
+            planned += 1
+            pairs.append((values[(model, group["no_rules"])][tier], values[(model, group["rules"])][tier]))
+        got = transitions(pairs)
+        report[model] = {
+            "planned": planned,
+            "matched": got["matched"],
+            "before": got["valid_to_invalid"] + got["valid_to_valid"],
+            "after": got["invalid_to_valid"] + got["valid_to_valid"],
+        }
+    return report
+
+
 def verify():
     protocol = check_data_hashes()
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))

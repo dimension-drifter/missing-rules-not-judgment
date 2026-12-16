@@ -21,9 +21,9 @@ def draw():
     data = verify()["judges"]
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.4), sharex=True)
     fig.subplots_adjust(left=0.13, right=0.98, top=0.72, bottom=0.23, wspace=0.5)
-    fig.suptitle("Claude follow-up: rules and wrong-plan accepts", x=0.04, y=0.98,
+    fig.suptitle("12 December Claude judges, three parsers", x=0.04, y=0.98,
                  ha="left", fontsize=15, fontweight="bold")
-    fig.text(0.04, 0.89, "Same substantive plans, before and after rules. Each row shows scorable pairs out of 85.",
+    fig.text(0.04, 0.89, "Same 85 substantive plans. A row counts only plans both responses scored. Strict parsing is primary.",
              fontsize=10, color="#555555")
     fig.legend(handles=[Line2D([], [], marker="o", linestyle="", color="#f47230", label="Without rules"),
                         Line2D([], [], marker="o", linestyle="", color="#257de0", label="With rules")],
@@ -36,7 +36,7 @@ def draw():
             ax.text(-0.02, y, f"{name} ({n}/85)", transform=ax.get_yaxis_transform(),
                     ha="right", va="center", fontsize=9)
             if not n:
-                ax.text(1, y, "No paired verdicts", va="center", fontsize=8, color="#666666")
+                ax.text(1, y, "No matched pairs. Not zero errors.", va="center", fontsize=8, color="#666666")
                 continue
             before = block["valid_to_invalid"] + block["valid_to_valid"]
             after = block["invalid_to_valid"] + block["valid_to_valid"]
@@ -56,7 +56,7 @@ def draw():
             ax.spines[side].set_visible(False)
         ax.tick_params(axis="x", labelsize=8)
     fig.text(0.5, 0.16, "False accepts among scorable pairs", ha="center", fontsize=9)
-    fig.text(0.04, 0.05, "Exploratory follow-up on reused plans. Single-object extraction was selected after the pilot.",
+    fig.text(0.04, 0.05, "Exploratory December run on the original plans. Single-object extraction was selected after the pilot.",
              fontsize=9, color="#555555")
     target = ROOT / "substantive_rules.png"
     fig.savefig(target, dpi=180)

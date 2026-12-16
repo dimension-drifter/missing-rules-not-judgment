@@ -1,4 +1,7 @@
-"""Figures for the README and write-up, drawn only from files in v2/results/.
+"""Figures for the README and write-up.
+
+The November charts read v2/results/. The rules chart also reads the saved
+12 December Claude responses and draws only the strict parser.
 
 Run: .venv\\Scripts\\python.exe -m v2.analysis.figures
 Writes PNG files to figures/ at the repository root.
@@ -75,67 +78,103 @@ def _note(fig, text: str) -> None:
     fig.text(0.02, 0.018, text, fontsize=8.5, color=INK_2, va="bottom", ha="left")
 
 
+def _claude_strict_substantive():
+    import sys
+
+    follow = ROOT / "followups" / "claude_2026_12"
+    sys.path.insert(0, str(follow))
+    from reproduce import rule_pairs
+
+    names = {"h": "Haiku 5.5, 12 Dec", "s": "Sonnet 5.5, 12 Dec", "o": "Opus 5.5, 12 Dec"}
+    summary = rule_pairs("strict", "substantive")
+    return [(names[model], summary[model]) for model in ("h", "s", "o")]
+
+
 def rules_effect(split: dict) -> Path:
     paired = split["paired_t2b_to_t2c"]
     code = split["code"]
     order = ["J5", "J2", "J4", "J3", "J1"]
-    fig, ax = plt.subplots(figsize=(10, 5.6))
-    fig.subplots_adjust(left=0.30, right=0.95, top=0.79, bottom=0.17)
+    claude = _claude_strict_substantive()
+    fig, ax = plt.subplots(figsize=(10, 7.4))
+    fig.subplots_adjust(left=0.34, right=0.96, top=0.84, bottom=0.14)
     rows = []
     for judge in order:
         block = paired[judge]["substantive"]
         rows.append(("judge", judge, block["t2b_false_accepts"], block["t2c_false_accepts"], block["items"]))
+    for name, block in claude:
+        rows.append(("claude", name, block["before"], block["after"], block["matched"], block["planned"]))
     for author in ("W_A", "W_C", "W_B"):
         block = code[author]
         rows.append(("code", author, None, block["false_accepts_substantive"], block["substantive_scored"]))
     positions = []
     y = 0.0
-    for index, row in enumerate(rows):
-        if index == len(order):
-            y -= 0.6
+    claude_at = len(order)
+    code_at = len(order) + len(claude)
+    for index, _row in enumerate(rows):
+        if index in (claude_at, code_at):
+            y -= 0.55
         positions.append(y)
         y -= 1.0
-    for (kind, name, before, after, n), pos in zip(rows, positions):
+
+    def _pair(before, after, n, pos):
+        before_pct = 100 * before / n
         after_pct = 100 * after / n
-        if kind == "judge":
-            before_pct = 100 * before / n
-            ax.plot([after_pct, before_pct], [pos, pos], color=RULE, linewidth=2, zorder=1, solid_capstyle="round")
-            ax.scatter([before_pct], [pos], s=90, color=WITHOUT, zorder=3, edgecolors="white", linewidths=2)
-            ax.scatter([after_pct], [pos], s=90, color=WITH, zorder=4, edgecolors="white", linewidths=2)
-            ax.text(before_pct + 1.3, pos, f"{before}/{n}", va="center", ha="left", fontsize=9.5, color=INK)
-            ax.text(after_pct - 1.3, pos, f"{after}/{n}", va="center", ha="right", fontsize=9.5, color=INK)
-        else:
+        ax.plot([after_pct, before_pct], [pos, pos], color=RULE, linewidth=2, zorder=1, solid_capstyle="round")
+        ax.scatter([before_pct], [pos], s=90, color=WITHOUT, zorder=3, edgecolors="white", linewidths=2)
+        ax.scatter([after_pct], [pos], s=90, color=WITH, zorder=4, edgecolors="white", linewidths=2)
+        ax.text(before_pct + 1.3, pos, f"{before}/{n}", va="center", ha="left", fontsize=9.5, color=INK)
+        ax.text(after_pct - 1.3, pos, f"{after}/{n}", va="center", ha="right", fontsize=9.5, color=INK)
+
+    for row, pos in zip(rows, positions):
+        kind = row[0]
+        if kind == "code":
+            _name, _before, after, n = row[1:]
+            after_pct = 100 * after / n
             ax.scatter([after_pct], [pos], s=90, marker="s", color=CODE, zorder=4, edgecolors="white", linewidths=2)
-            label_x = after_pct + 1.3
-            ax.text(label_x, pos, f"{after}/{n}", va="center", ha="left", fontsize=9.5, color=INK)
-    labels = [JUDGE_NAMES[name] if kind == "judge" else CODE_NAMES[name] for kind, name, *_ in rows]
+            ax.text(after_pct + 1.3, pos, f"{after}/{n}", va="center", ha="left", fontsize=9.5, color=INK)
+            continue
+        if kind == "claude" and row[4] == 0:
+            ax.text(0, pos, "No strict matched pairs of 85. This is not zero errors.", va="center", ha="left", fontsize=9, color=INK)
+            continue
+        _kind, _name, before, after, n = row[:5]
+        _pair(before, after, n, pos)
+    labels = []
+    for row in rows:
+        kind, name = row[0], row[1]
+        if kind == "judge":
+            labels.append(JUDGE_NAMES[name])
+        elif kind == "code":
+            labels.append(CODE_NAMES[name])
+        else:
+            labels.append(name)
     ax.set_yticks(positions, labels)
     ax.tick_params(axis="y", length=0, pad=10)
-    ax.set_xlim(-4, 52)
+    ax.set_xlim(-4, 56)
     ax.set_ylim(positions[-1] - 0.7, positions[0] + 0.7)
     ax.set_xticks(range(0, 51, 10), [f"{v}%" for v in range(0, 51, 10)])
     ax.xaxis.grid(True, color=GRID, linewidth=1)
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("Share of substantively wrong plans the checker accepted (lower is better)")
-    divider = (positions[len(order) - 1] + positions[len(order)]) / 2
-    ax.axhline(divider, color=RULE, linewidth=1)
+    ax.set_xlabel("Share of substantively wrong plans accepted (lower is better)")
+    for boundary in (claude_at, code_at):
+        divider = (positions[boundary - 1] + positions[boundary]) / 2
+        ax.axhline(divider, color=RULE, linewidth=1)
     handles = [
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITHOUT, label="Judge, no rules (t2b)"),
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITH, label="Same judge, with rules (t2c)"),
+        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITHOUT, label="Without the written rules"),
+        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=WITH, label="With the written rules"),
         plt.Line2D([], [], marker="s", linestyle="", markersize=9, color=CODE, label="Code verifier"),
     ]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.295, 0.875), ncol=3, frameon=False, fontsize=9.5,
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.33, 0.90), ncol=3, frameon=False, fontsize=9.5,
                handletextpad=0.3, columnspacing=1.6)
     _title(
         fig,
-        "Given the written rules, four of five judges accept at most 3 wrong actions",
-        "Same plans and judges in both attempts. Only the rules text was added to the judge prompt.",
+        "The written rules cut most judges' accepts of wrong actions",
+        "November rows are the locked t2b and t2c attempts. December rows are a later Claude run, strict parser only.",
     )
     _note(
         fig,
-        "J4 is paired on 80 plans. Paired exact tests, t2b vs t2c: J2 p=1.1e-7, J3 p=2.8e-9, J4 p=2.4e-7, J5 p=1.9e-6, J1 p=0.34. "
-        "Source: v2/results/format_split.json.",
+        "J4 is paired on 80 of 85. Sonnet's strict row is 15 of 85. Opus has no strict matched pair. "
+        "Sources: v2/results/format_split.json and followups/claude_2026_12/data/.",
     )
     path = OUT / "rules_effect.png"
     fig.savefig(path, dpi=200)

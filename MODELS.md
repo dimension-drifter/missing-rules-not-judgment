@@ -18,3 +18,13 @@ Returned ids are the successful calls in `v2/runs/calls.jsonl`. A failed call ca
 | J5 | NVIDIA | nvidia/nemotron-3-ultra-550b-a55b | nvidia/nemotron-3-ultra-550b-a55b | temperature 0, max_tokens 1024, reasoning_effort none | 0 / 0 | amendment 2026-11-23, free endpoint |
 
 Calls to `meta/muse-glimmer-30b` and one call to `nvidia/nemotron-3.5-lightning-30b-a3b` are in the call log. They are not the judges in the t2b or t2c results.
+
+## 12 December Claude judges
+
+These calls are not in `v2/runs/calls.jsonl`. The saved batch responses are in `followups/claude_2026_12/data/`. Prices are the recorded batch prices, USD per 1M input and output tokens.
+
+| Role | Requested and returned id | Settings | Price, in / out |
+| --- | --- | --- | --- |
+| Haiku 5.5, judge and author | claude-haiku-5-5 | batch, medium effort, 4096 tokens. Five truncated author calls were retried at 12000, as were the sentence-conditioned drafts. | 0.05 / 0.25 |
+| Sonnet 5.5, judge and author | claude-sonnet-5-5 | same settings | 1.00 / 5.00 |
+| Opus 5.5, judge and author | claude-opus-5-5 | same settings | 2.00 / 10.00 |

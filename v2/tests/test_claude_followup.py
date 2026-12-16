@@ -16,6 +16,21 @@ def test_saved_followup_reproduces_offline() -> None:
     assert "2,322 Docker checks" in result.stdout
 
 
+def test_strict_opus_substantive_pairs_are_unmatched() -> None:
+    import importlib.util
+
+    sys.path.insert(0, str(FOLLOWUP))
+    spec = importlib.util.spec_from_file_location("claude_reproduce", FOLLOWUP / "reproduce.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    strict = module.rule_pairs("strict", "substantive")
+    assert strict["o"]["planned"] == 85
+    assert strict["o"]["matched"] == 0
+    assert strict["h"] == {"planned": 85, "matched": 85, "before": 25, "after": 3}
+    normalized = module.rule_pairs("normalized", "substantive")
+    assert normalized["o"] == {"planned": 85, "matched": 85, "before": 25, "after": 0}
+
+
 def test_parser_rejects_ambiguous_json_without_executing_code() -> None:
     functions = runpy.run_path(str(FOLLOWUP / "parsing.py"))
     extract = functions["single_json_object"]

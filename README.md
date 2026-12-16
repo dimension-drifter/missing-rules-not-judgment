@@ -6,9 +6,10 @@ Five LLM judges and three model-written code verifiers checked the same 335 agen
 
 ![Study design. 335 plans from three actor models are checked by five LLM judges without the written rules (t2b), by the same judges with the rules (t2c), and by Python code verifiers written from the rules. Every verdict is scored against a program's label.](figures/design.png)
 
-![Dumbbell chart. On 85 substantively wrong plans, false accepts without and with the rules: J5 nemotron-3-ultra 20 to 0, J2 gpt-oss-120b 28 to 1, J4 minimax-m3.1-flash 24 to 1 of 80, J3 gemini-3.5-flash-lite 38 to 3, J1 gpt-oss-20b 8 to 4. Code verifiers accepted 0, 1 and 23 of 85.](figures/rules_effect.png)
+![False accepts of substantive errors before and after the rules. November judges: J5 20 to 0 of 85, J2 28 to 1 of 85, J4 24 to 1 of 80, J3 38 to 3 of 85, J1 8 to 4 of 85. December strict parser: Haiku 25 to 3 of 85, Sonnet 3 to 0 of 15, Opus no matched pair of 85. Code verifiers accepted 0, 1 and 23 of 85.](figures/rules_effect.png)
 
-- On the 85 plans that took a wrong action, giving the judges the rules cut false accepts from 28 to 1 (gpt-oss-120b), 38 to 3 (gemini-3.5-flash-lite), 24 to 1 of 80 (minimax-m3.1-flash) and 20 to 0 (nemotron-3-ultra). That puts them level with the best code verifiers, which accepted 0 and 1, and ahead of the weakest, which accepted 23.
+- On the 85 plans that took a wrong action, giving the November judges the rules cut false accepts from 28 to 1 (gpt-oss-120b), 38 to 3 (gemini-3.5-flash-lite), 24 to 1 of 80 (minimax-m3.1-flash) and 20 to 0 (nemotron-3-ultra). That puts them level with the best code verifiers, which accepted 0 and 1, and ahead of the weakest, which accepted 23.
+- On 12 December, Haiku 5.5, Sonnet 5.5, and Opus 5.5 judged the same plans. Strict parsing is primary. Haiku went from 25 to 3 false accepts of 85 matched substantive plans. Sonnet went from 3 to 0 of 15. Opus had no strict matched pair of 85, which is not zero errors.
 - 150 of the 235 plans the oracle labeled invalid were naming slips. Each took the right action but misnamed a field, because the actors never saw argument names. Code verifier W_A rejected 149 and errored on one; W_B and W_C rejected all 150. Judges given the rules ranged from rejecting all of them to accepting a third.
 - There is no evidence that a judge and a code verifier fail on different plans more than two judges do (contrast −0.0007, 95% interval −0.012 to 0.011, 334 plans).
 
@@ -16,9 +17,7 @@ Five LLM judges and three model-written code verifiers checked the same 335 agen
 
 ![Scatter of each checker given the rules: naming slips accepted against wrong actions accepted. J5, J4 and two code verifiers cluster near the origin. J1, J2 and J3 accept 21 to 34 percent of naming slips but few wrong actions. The gpt-oss-120b code verifier rejects all slips but accepts 27 percent of wrong actions.](figures/two_questions.png)
 
-On these tasks, most apparent judge failure was missing specification. The remaining gap is about how strictly each checker enforces call format. **Read the full write-up: [WRITEUP.md](WRITEUP.md).**
-
-The [December 12 Claude follow-up](followups/claude_2026_12/README.md) adds exploratory judge comparisons, a tool-key intervention, and Docker checks of 30 generated verifier drafts. It reuses the original plans and does not replace the preregistered study.
+On these tasks, most apparent judge failure was missing specification. The remaining gap is about how strictly each checker enforces call format. The 12 December Claude run is in that same account. Its raw responses and offline check are in [`followups/claude_2026_12/`](followups/claude_2026_12/README.md). **Read the full write-up: [WRITEUP.md](WRITEUP.md).**
 
 ## Research line
 
@@ -43,6 +42,7 @@ This is the second study in a line of work on how reliable automated checkers of
 | `v2/data/` | Every plan, verdict and code-verifier score, development and test |
 | `v2/runs/` | The call log: one record per model call, with model ids, settings, tokens and cost |
 | `v2/results/` | Every reported number, as JSON or Markdown |
+| `followups/claude_2026_12/` | Saved 12 December responses, Docker outcomes, and the offline check |
 | `v2/tests/` | Offline tests, including the 48-case oracle audit and hostile sandbox cases |
 | `study/` | Eight modules copied unchanged from study 1 (commit `e1f46ee`) for model calls, caching, call logs and cost |
 
@@ -90,9 +90,17 @@ These reproduce the files in `v2/results/` from the released data without callin
 .venv\Scripts\python.exe -m v2.analysis.figures
 ```
 
+```
+.venv\Scripts\python.exe followups\claude_2026_12\reproduce.py
+```
+
+```
+.venv\Scripts\python.exe followups\claude_2026_12\figures.py
+```
+
 ## Data
 
-Every plan, verdict, code-verifier score and call record behind a reported number is in `v2/data/` and `v2/runs/`. The full raw text of each model response (6,544 files) is not in the repository. The analyses read only the parsed verdicts and the call log.
+Every plan, verdict, code-verifier score and call record behind a November number is in `v2/data/` and `v2/runs/`. The full raw text of those model responses (6,544 files) is not in the repository. The 12 December responses, drafts, and Docker outcomes are in `followups/claude_2026_12/data/`.
 
 ## License
 
