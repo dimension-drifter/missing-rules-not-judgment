@@ -215,9 +215,11 @@
       "false_accepts_substantive": 0,
       "substantive_scored": 85,
       "false_accepts_format_only": 0,
-      "format_only_scored": 150,
+      "format_only_scored": 149,
       "false_rejects_valid": 1,
-      "valid_scored": 100
+      "valid_scored": 100,
+      "verifier_errors": 1,
+      "other_unscorable": 0
     },
     "W_B": {
       "false_accepts_substantive": 23,
@@ -225,7 +227,9 @@
       "false_accepts_format_only": 0,
       "format_only_scored": 150,
       "false_rejects_valid": 5,
-      "valid_scored": 100
+      "valid_scored": 100,
+      "verifier_errors": 0,
+      "other_unscorable": 0
     },
     "W_C": {
       "false_accepts_substantive": 1,
@@ -233,7 +237,9 @@
       "false_accepts_format_only": 0,
       "format_only_scored": 150,
       "false_rejects_valid": 0,
-      "valid_scored": 100
+      "valid_scored": 100,
+      "verifier_errors": 0,
+      "other_unscorable": 0
     }
   }
 }

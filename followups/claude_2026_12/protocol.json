@@ -1,0 +1,71 @@
+{
+  "additional_cost_usd": {
+    "schema": 3.8071529999999996,
+    "verifier_retries": 0.30813175,
+    "verifiers": 0.25197305
+  },
+  "author_settings": {
+    "effort": "medium",
+    "initial_max_tokens": 4096,
+    "retry_and_schema_max_tokens": 12000
+  },
+  "batch_prices_usd_per_million_input_output": {
+    "h": [
+      0.05,
+      0.25
+    ],
+    "o": [
+      2.0,
+      10.0
+    ],
+    "s": [
+      1.0,
+      5.0
+    ]
+  },
+  "cost_usd_all_calls": 12.6910516,
+  "cost_usd_all_calls_scope": "Combined 3,521 batch requests across both studies and verifier authoring.",
+  "data_sha256": {
+    "data/author_inputs.jsonl.gz": "c28e30e663b15b26f155f9567adda84f3bc6e041c2bb04522338cd665f8429ae",
+    "data/author_requests.json": "c9690223d3e3246b0cb1f5d5cab138c04bf5ea6a1d579de74106215163a1521e",
+    "data/author_results.jsonl.gz": "75a0f67904f558736e72be72716a1c1647216442ad692ff2c013f06f6389ae55",
+    "data/judge_inputs.jsonl.gz": "65c5a12d3b43266ed6780a0114a47228aa4c33e3aa37016708c79156153ab791",
+    "data/judge_results.jsonl.gz": "707159498c6a94326441552eb999a25f905aaac169a88e535e9d1d0388e603e7",
+    "data/schema_inputs.jsonl.gz": "d0ec8cf063397ef089bc958bfeed4f5232cf411c763c271489624f1a9662576b",
+    "data/schema_results.jsonl.gz": "3738fc9618f1c45b3b34ac8bed5c58d58092be9d745c5c122de9ff9fde935c72",
+    "data/verifier_audit_source.txt": "68475c98765c1f17e0e2603ba9ba48254cdc4c607392c18fa97cb917c6653356",
+    "data/verifier_cases.jsonl.gz": "365cfe99f5e07daeda4b1ce8fa13a3cc4ff5770bdfe50e33caf0c89f1e86dcb0",
+    "data/verifier_drafts.jsonl.gz": "e4083fdcb8bb392c6e76183f89ed46e6697e9279ce0798230ec95c4dd90fc3e1",
+    "data/verifier_environment.json": "d8a5791e5e7b66a5e91f600fa01004825983e8953ad47816d187aaeecfc4ca99",
+    "data/verifier_results.jsonl.gz": "e823fb656a4dd5740fd6683a6e44df54ee858638d4d2c42f660162459607410a",
+    "data/verifier_runner_source.txt": "e19ea82de6142977a6f7003a82afeac60132e884be5a4551be2be651247d1be1"
+  },
+  "judge_cost_usd_by_model": {
+    "h": 0.17650704999999992,
+    "o": 5.370081999999996,
+    "s": 2.2823860000000007
+  },
+  "judge_settings": {
+    "effort": "medium",
+    "max_tokens": 4096,
+    "sampling_parameters": "omitted",
+    "service_tier": "batch"
+  },
+  "model_ids": {
+    "h": "claude-haiku-5-5",
+    "o": "claude-opus-5-5",
+    "s": "claude-sonnet-5-5"
+  },
+  "parser": {
+    "extracted": "one unambiguous top-level JSON object; added after examining the pilot",
+    "normalized": "remove one complete outer code fence",
+    "strict": "original parser"
+  },
+  "pre_registration": "Claude follow-up and schema intervention are exploratory, not the original preregistered test.",
+  "run_date": "2026-12-12",
+  "schema_sentence": "Each action object must provide the tool name using the exact key \"tool\"; \"tool_name\" and other aliases do not substitute for \"tool\".",
+  "source_revisions": {
+    "missing": "e9a3f4f9a32bbf99f02303043e2e9f080ffb01c9",
+    "small": "58ffb574fa7388660c23967e4a0cb451421ca610"
+  }
+}

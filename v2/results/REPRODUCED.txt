@@ -11,4 +11,4 @@ v2/results/t2c_dev_eligibility.json  archived bytes; the five shares match dev_e
 v2/results/t2c_summary.md  byte-identical to the archive after write_t2c_results()
 v2/results/oracle_check_sheet.csv  byte-identical to the archive after write_t2c_results()
 v2/results/exploratory.json  rerun of the original function on the released logs. The panel blocks match the archived snapshot. The J1 and J2 own-subsets do not: the snapshot has J1 on 143 invalid plans and the rerun has J1 on 235, because the released test log includes the completed J1 and J2 verdicts
-v2/results/format_split.json  post hoc file written by v2/analysis/format_split.py. Invalid plans are 151 substantive and 84 format_only. The judge and code false-accept counts match the precomputed table, including J4 on 139 substantive plans
+v2/results/format_split.json  post hoc file written by v2/analysis/format_split.py. Invalid plans are 85 substantive and 150 format_only. J4 is paired on 80 substantive plans. W_A has one verifier error among the format-only plans; it is excluded from its 149 scored cases.

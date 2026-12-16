@@ -162,10 +162,16 @@ def _code_block(classes: dict[Item, str], valid: set[Item], results: dict[Item, 
         "format_only_scored": 0,
         "false_rejects_valid": 0,
         "valid_scored": 0,
+        "verifier_errors": 0,
+        "other_unscorable": 0,
     }
     for key, label in classes.items():
         result = results.get(key)
-        if result is None:
+        if result not in {"true", "false"}:
+            if result == "verifier_error":
+                counts["verifier_errors"] += 1
+            elif result is not None:
+                counts["other_unscorable"] += 1
             continue
         scored = "substantive_scored" if label == "substantive" else "format_only_scored"
         counts[scored] += 1
@@ -174,7 +180,11 @@ def _code_block(classes: dict[Item, str], valid: set[Item], results: dict[Item, 
             counts[hit] += 1
     for key in valid:
         result = results.get(key)
-        if result is None:
+        if result not in {"true", "false"}:
+            if result == "verifier_error":
+                counts["verifier_errors"] += 1
+            elif result is not None:
+                counts["other_unscorable"] += 1
             continue
         counts["valid_scored"] += 1
         if result == "false":
